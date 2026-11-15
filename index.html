@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.74</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.75</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png"><style>
@@ -956,7 +956,7 @@ body.sv-booting>header,body.sv-booting>main{visibility:hidden}
 #svGate[hidden],#svGateBackupSheet[hidden],#svInternalJourneyControls[hidden]{display:none!important}
 body.sv-gate-mode{background:#003a2e;min-height:100dvh}
 body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
-#svGate{min-height:100dvh;background:radial-gradient(ellipse at center,#145540,#002a22 90%);padding:0;display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate}
+#svGate{flex-direction:column;min-height:100dvh;background:radial-gradient(ellipse at center,#145540,#002a22 90%);padding:0;display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate}
 #svGate::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#104737,#001d18 90%) center/cover no-repeat;filter:blur(32px) brightness(.37);opacity:.43}
 .sv-gate-poster{position:relative;width:min(100%,520px);margin:auto;line-height:0;overflow:hidden}
 .sv-gate-poster img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
@@ -1233,7 +1233,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .par-delivery-modal .par-delivery-earnings label{font-size:19px;font-weight:850;color:#163c30}
 .par-delivery-modal .par-delivery-earnings input{border:2px solid #e5c69e;border-radius:14px;font-weight:800;font-size:29px;text-align:center}
 
-/* Prueba 1.74 · selector integrado de cobro al recolectar */
+/* Prueba 1.75 · selector integrado de cobro al recolectar */
 .sv-charge-modal{position:fixed;inset:0;z-index:30000;background:#142b24a6;display:flex;align-items:center;justify-content:center;padding:18px}
 .sv-charge-dialog{background:#fff;border-radius:24px;padding:24px 20px;max-width:500px;width:100%;box-shadow:0 14px 45px #0003;color:#173d30}
 .sv-charge-dialog h2{font-size:26px;margin:0 0 10px}
@@ -1249,13 +1249,13 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .sv-pickup-map{margin-top:12px}.sv-pickup-map .link{display:block;text-align:center;padding:12px 10px;background:#dff2e8;border-radius:14px;font-size:18px;font-weight:800}
 .sv-charge-scope{display:block;font-size:15px;font-weight:750;margin-top:6px}
 
-/* Prueba 1.74: total de costo de servicio calculado desde cada entrega */
+/* Prueba 1.75: total de costo de servicio calculado desde cada entrega */
 #overlay.parrillon-view .par-cost-summary{display:flex;flex-direction:column;gap:8px;background:#eaf4ee;border:1px solid #c9e1d3;border-radius:18px;padding:20px;margin:16px 0 20px;color:#183c30}
 #overlay.parrillon-view .par-cost-summary span{font-size:17px;font-weight:800}
 #overlay.parrillon-view .par-cost-summary strong{font-size:clamp(31px,7vw,42px);font-variant-numeric:tabular-nums}
 #overlay.parrillon-view .par-cost-summary small{font-size:13px;color:#5d7568;line-height:1.4}
 
-/* Prueba 1.74: cierre visual del servicio El Parrillón. */
+/* Prueba 1.75: cierre visual del servicio El Parrillón. */
 .par-close-backdrop{position:fixed;inset:0;z-index:30000;background:rgba(9,29,23,.69);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .par-close-card{width:min(100%,510px);max-height:calc(100dvh - 36px);overflow-y:auto;background:#fffdfa;border-radius:28px;padding:25px 21px 22px;box-shadow:0 25px 70px #061a1470;border:1px solid #f0e0c6;color:#173d31}
 .par-close-heading{display:flex;align-items:center;gap:12px;margin-bottom:21px}
@@ -1278,7 +1278,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .par-close-actions button:not(.secondary){background:#e9b74f;color:#17382e}
 @media(max-height:580px){.par-close-card{padding:15px}.par-close-heading{margin-bottom:10px}.par-close-deliveries{padding:10px}.par-close-split>div{padding:10px}.par-close-total{padding:13px}}
 
-/* Prueba 1.74 · Fichas de asociados legibles, datos fijos y edición bajo demanda */
+/* Prueba 1.75 · Fichas de asociados legibles, datos fijos y edición bajo demanda */
 #overlay .sv-partner-compact{padding:14px 14px 16px!important}
 #overlay .sv-partner-compact .sv-cositas-order-head{margin-bottom:10px}
 #overlay .sv-partner-compact .sv-cositas-order-head strong{font-size:clamp(24px,6vw,30px);line-height:1.16}
@@ -1302,7 +1302,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 #overlay .sv-partner-compact .sv-partner-edit-panel .sv-partner-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #overlay .sv-partner-compact .sv-partner-edit-panel .sv-partner-edit-buttons button{margin:0;min-height:48px;font-size:16px}
 
-/* Prueba 1.74 · Paleta más suave y menos saturada en balance y jornada */
+/* Prueba 1.75 · Paleta más suave y menos saturada en balance y jornada */
 .sv-home-results .sv-dashboard{background:linear-gradient(145deg,#f2f8fc,#e9f4f9);border:1px solid #e1edf4}
 .sv-home-results>.row{background:linear-gradient(115deg,#f8fcff,#edf6fd)}
 .sv-balance-money{background:linear-gradient(135deg,#ffffff,#f3fafc);--icon:#4eabd1;--wash:#e0f3fa}
@@ -1311,7 +1311,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .sv-balance-journey .sv-balance-label{color:#f1f8f4}
 .sv-journey-pause{background:linear-gradient(110deg,#388967,#58aa85);color:#fff}
 .sv-journey-finish{background:linear-gradient(110deg,#b86b70,#d88a8e);color:#fff}
-/* Prueba 1.74 · Clientes: fichas resumidas y detalles a petición */
+/* Prueba 1.75 · Clientes: fichas resumidas y detalles a petición */
 .sv-client-card{border:1px solid #e3eee7;border-radius:21px}
 .sv-client-card .sv170-client-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sv-client-card .sv170-client-heading h3{font-size:clamp(18px,5vw,23px);margin:0;overflow-wrap:anywhere}
@@ -1319,7 +1319,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .sv170-client-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 13px;border-radius:12px;background:#e9f4ed;color:#1a5c42;border:1px solid #c9e3d1;font-size:14px;font-weight:800;white-space:nowrap}
 .sv170-client-summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px}
 .sv170-client-summary .pill{margin:0}
-/* Prueba 1.74 · Inicio: tarjeta de ruta con jerarquía de identidad SuVaZu */
+/* Prueba 1.75 · Inicio: tarjeta de ruta con jerarquía de identidad SuVaZu */
 .sv-home-route-group>h3{font-size:19px;color:#194a37;margin-bottom:12px}
 .sv-home-route-group>h3 .sv-home-route-num{background:#e6f3ea;color:#176943;min-width:35px;height:29px;font-size:13px}
 .sv170-route-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
@@ -1333,12 +1333,34 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 .sv-home-route-card.is-active .sv-home-route-arrow{background:#e8bb59;min-width:51px;width:51px;height:51px;flex-basis:51px;box-shadow:0 4px 11px #b68a332b;font-size:34px}
 
 
-/* Prueba 1.74: Vista compacta de rutas de Apps: inicio y duración exclusivamente. */
+/* Prueba 1.75: Vista compacta de rutas de Apps: inicio y duración exclusivamente. */
 .sv171-app-time{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding:13px 15px;border-radius:14px;background:#fff;border:1px solid #e7ebe6}
 .sv171-app-time>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .sv171-app-time span{color:#66756c;font-size:13px;font-weight:650}
 .sv171-app-time strong{font-size:19px;line-height:1.25;color:#17382e;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:370px){.sv171-app-time{gap:7px;padding:10px}.sv171-app-time strong{font-size:16px}}
+
+#svGate .sv-gate-quick{display:block;width:min(92%,490px);margin:8px auto 18px;flex-shrink:0;background:#e9b74f;color:#18372e;border-radius:15px;font-size:17px;font-weight:800;min-height:50px;line-height:1.3;padding:12px}
+/* Prueba 1.75: Registro Rápido SuVaZu */
+#overlay .sv-quick-panel{padding:17px 16px;border:1px solid #c7e4d4;border-top:5px solid #2e8e68;background:linear-gradient(180deg,#fff,#f5faf7)}
+#overlay .sv-quick-heading{display:flex;align-items:center;gap:12px;margin:0 0 15px}
+#overlay .sv-quick-heading h2{font-size:23px;margin:0;color:#174c37}
+#overlay .sv-quick-heading p{font-size:14px;color:#557162;margin:3px 0}
+#overlay .sv-quick-symbol{display:grid;place-items:center;background:#e0f1e5;color:#227c50;border-radius:15px;font-size:25px;font-weight:900;min-width:47px;height:47px}
+#overlay .sv-quick-form label{display:block;color:#274e3b;font-size:16px;font-weight:800;margin:11px 0}
+#overlay .sv-quick-form input{font-size:19px;padding:13px 14px;margin:6px 0 0;min-height:49px}
+#overlay .sv-quick-form button[type=submit]{background:#e9b74f;color:#18372e;font-size:19px;min-height:54px;margin-top:13px}
+#overlay .sv-quick-today{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin:17px 0 8px;border-radius:13px;background:#e8f4ec;font-weight:750;color:#21543d}
+#overlay .sv-quick-today strong{font-size:24px;font-variant-numeric:tabular-nums}
+#overlay .sv-quick-history>summary{font-size:17px;color:#214f3a}
+#overlay .sv-quick-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:white;border:1px solid #e0ebe4;border-radius:12px;padding:12px;margin:8px 0}
+#overlay .sv-quick-history-row>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+#overlay .sv-quick-history-row>div:first-child strong{font-size:17px;overflow-wrap:anywhere}
+#overlay .sv-quick-history-row>div:first-child span{font-size:15px;overflow-wrap:anywhere}
+#overlay .sv-quick-history-row small{font-size:12px;color:#658073}
+#overlay .sv-quick-history-row>strong{font-size:19px;white-space:nowrap}
+#overlay .sv-quick-actions{display:flex;grid-column:1/-1;gap:9px}
+#overlay .sv-quick-actions button{flex:1;padding:10px;font-size:14px}
 </style></head><body class="sv-booting">
 <section id="svGate" aria-label="Puerta principal Repartidor SuVaZu" hidden>
   <div class="sv-gate-poster">
@@ -1347,6 +1369,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
     <button type="button" class="sv-gate-hotspot sv-gate-performance" aria-label="Rendimiento: estadísticas semanales y mensuales" title="Rendimiento" onclick="openView('journeyHistory')"><span class="sv-screenreader">Rendimiento</span></button>
     <button type="button" class="sv-gate-hotspot sv-gate-backup" aria-label="Respaldo y Restauración" title="Respaldo y Restauración" onclick="svOpenGateBackup()"><span class="sv-screenreader">Respaldo y Restauración</span></button>
   </div>
+  <button type="button" class="sv-gate-quick" onclick="openView('quick')">✓ Registro Rápido · Servicio realizado</button>
 </section>
 <div id="svGateBackupSheet" class="sv-gate-sheet" hidden role="dialog" aria-modal="true" aria-label="Respaldo y Restauración">
   <section class="sv-gate-sheet-card">
@@ -1354,7 +1377,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
     <div class="sv-gate-backup-body"><section class="panel sv-backup-panel"><button type="button" id="svBackupToggle" class="sv-backup-toggle" onclick="svToggleBackup()" aria-controls="svBackupContent" aria-expanded="false"><span>🔒 Respaldo &amp; Restauración</span><span class="sv-backup-state">Mostrar <span class="sv-backup-arrow">⌄</span></span></button><div id="svBackupContent" hidden><p class="muted">Tus datos se guardan en este navegador, no en una cuenta en la nube. Descarga un respaldo después de cada jornada y antes de actualizar el archivo HTML.</p><div id="backupStatus" class="hint">Verificando registros…</div><div class="wrap" style="margin-top:10px"><button onclick="exportData()">⬇ Descargar respaldo JSON</button></div><label style="display:block;margin-top:12px">Recuperar registros desde un archivo JSON<input type="file" id="importFile" accept=".json,application/json" onchange="previewBackup()"></label><div id="backupPreview" class="muted">Selecciona un archivo para revisar su contenido antes de restaurarlo.</div><button class="secondary full" style="margin-top:10px" onclick="importData()">↥ Restaurar respaldo</button><p class="hint">⚠️ Restaurar reemplaza los registros de este navegador. Antes de hacerlo, descarga un respaldo de los datos actuales. Guarda los archivos JSON en una carpeta segura; pueden contener datos de tus clientes.</p></div></section></div>
   </section>
 </div>
-<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.74</span></header><div id="toast"></div><main>
+<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.75</span></header><div id="toast"></div><main>
 <section class="panel sv-home-routes" id="serviceCurrent"><div class="row sv-home-routes-header"><h2>Rutas Activas</h2><span class="pill" id="serviceStatus"><span class="sv-route-dot" aria-hidden="true"></span><span id="svRouteCount">0 rutas</span></span></div><div id="currentServiceBody"></div></section>
 <section class="module-panel sv-banner-card sv-banner-direct"><button type="button" class="module-link sv-illustrated-link" onclick="openView('suvazu')" aria-label="Abrir SuVaZu Repartidor"><img class="sv-illustrated-banner" src="./home_repartidor.webp" alt="SuVaZu Repartidor"></button><div class="sv-banner-stats" aria-label="Resultados del día de SuVaZu Repartidor"><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-money" aria-hidden="true">$</span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Ganancias del día</span><strong id="svBannerEarn_direct" class="sv-banner-stat-value">$0.00</strong></div></div><span class="sv-banner-divider" aria-hidden="true"></span><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-orders" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Pedidos del día</span><strong id="svBannerOrders_direct" class="sv-banner-stat-value">0</strong></div></div></div></section>
 <section class="module-panel sv-banner-card sv-banner-associate"><button type="button" class="module-link sv-illustrated-link" onclick="openView('asociados')" aria-label="Abrir SuVaZu Asociados"><img class="sv-illustrated-banner" src="./home_asociados.webp" alt="SuVaZu Asociados"></button><div class="sv-banner-stats" aria-label="Resultados del día de SuVaZu Asociados"><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-money" aria-hidden="true">$</span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Ganancias del día</span><strong id="svBannerEarn_associate" class="sv-banner-stat-value">$0.00</strong></div></div><span class="sv-banner-divider" aria-hidden="true"></span><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-orders" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Pedidos del día</span><strong id="svBannerOrders_associate" class="sv-banner-stat-value">0</strong></div></div></div></section>
@@ -1376,7 +1399,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
 'use strict';
 const KEY='suvazu-v01';const $=id=>document.getElementById(id);const now=()=>new Date().toISOString();const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dt=s=>s?new Date(s).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}):'—';const tm=s=>s?new Date(s).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—';const dayKey=s=>{let d=new Date(s);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const duration=ms=>{ms=Math.max(0,ms);let min=Math.floor(ms/60000);return Math.floor(min/60)+' h '+(min%60)+' min'};const uid=()=>Date.now()*1000+Math.floor(Math.random()*999);const showCharge=v=>{let t=String(v??'').trim();if(!t)return 'Pendiente';let n=t.replace(/[$,\s]/g,'');return /^\d+(?:\.\d+)?$/.test(n)?money(Number(n)):t};
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||{routes:[],selected:null}}catch{data={routes:[],selected:null}};
-function normalize(){if(!Array.isArray(data.routes))data.routes=[];if(!Array.isArray(data.journeys))data.journeys=[];if(!Array.isArray(data.appServices))data.appServices=[];if(!Array.isArray(data.parrillon))data.parrillon=[];if(!Array.isArray(data.carameloServices))data.carameloServices=[];if(!Array.isArray(data.nutribionicosServices))data.nutribionicosServices=[];if(!Array.isArray(data.cositasServices))data.cositasServices=[];if(!Array.isArray(data.champlitteServices))data.champlitteServices=[];if(!Array.isArray(data.mideliveryServices))data.mideliveryServices=[];if(!Array.isArray(data.partnerRoutes))data.partnerRoutes=[];if(!data.carameloClientExtras||typeof data.carameloClientExtras!=='object'||Array.isArray(data.carameloClientExtras))data.carameloClientExtras={};if(!data.nutribionicosClientExtras||typeof data.nutribionicosClientExtras!=='object'||Array.isArray(data.nutribionicosClientExtras))data.nutribionicosClientExtras={};if(!data.cositasClientExtras||typeof data.cositasClientExtras!=='object'||Array.isArray(data.cositasClientExtras))data.cositasClientExtras={};if(!data.champlitteClientExtras||typeof data.champlitteClientExtras!=='object'||Array.isArray(data.champlitteClientExtras))data.champlitteClientExtras={};if(!data.mideliveryClientExtras||typeof data.mideliveryClientExtras!=='object'||Array.isArray(data.mideliveryClientExtras))data.mideliveryClientExtras={};if(!Array.isArray(data.clients))data.clients=[];if(!data.ui||typeof data.ui!=='object')data.ui={};if(!data.ui.homeSummary||typeof data.ui.homeSummary!=='object')data.ui.homeSummary={};if(!data.ui.appSections||typeof data.ui.appSections!=='object')data.ui.appSections={};if(typeof data.ui.backupExpanded!=='boolean')data.ui.backupExpanded=false;for(let k of ['summary','history'])if(typeof data.ui.appSections[k]!=='boolean')data.ui.appSections[k]=false;for(let k of ['direct','associate','app'])if(typeof data.ui.homeSummary[k]!=='boolean')data.ui.homeSummary[k]=false;data.routes.forEach(r=>{r.orders??=[];r.status??='pendiente';r.orders.forEach(o=>{o.extras??=[];o.service??=o.shop||o.recolecta||'Sin servicio';o.serviceType=svNormalizeServiceType(o.serviceType)||svExplicitServiceType(o.service);o.pickupAddress??=o.direccionR||'';o.pickupMap??=o.ubicacionR||'';o.delivery??=o.entrega||'';o.address??=o.ubicacionE||'';o.details??=o.detalles||'';o.charge??=o.cobrar||'';o.amount=(o.amount===null||o.amount===undefined||o.amount==='')?(o.reparto===null||o.reparto===undefined||o.reparto===''?null:Number(o.reparto)):Number(o.amount);o.cancelled??=null;o.deliveryArrived??=null})});if(!data.routes.some(r=>String(r.id)===String(data.selected)))data.selected=data.routes[0]?.id??null}
+function normalize(){if(!Array.isArray(data.routes))data.routes=[];if(!Array.isArray(data.journeys))data.journeys=[];if(!Array.isArray(data.appServices))data.appServices=[];if(!Array.isArray(data.parrillon))data.parrillon=[];if(!Array.isArray(data.carameloServices))data.carameloServices=[];if(!Array.isArray(data.nutribionicosServices))data.nutribionicosServices=[];if(!Array.isArray(data.cositasServices))data.cositasServices=[];if(!Array.isArray(data.champlitteServices))data.champlitteServices=[];if(!Array.isArray(data.mideliveryServices))data.mideliveryServices=[];if(!Array.isArray(data.partnerRoutes))data.partnerRoutes=[];if(!data.carameloClientExtras||typeof data.carameloClientExtras!=='object'||Array.isArray(data.carameloClientExtras))data.carameloClientExtras={};if(!data.nutribionicosClientExtras||typeof data.nutribionicosClientExtras!=='object'||Array.isArray(data.nutribionicosClientExtras))data.nutribionicosClientExtras={};if(!data.cositasClientExtras||typeof data.cositasClientExtras!=='object'||Array.isArray(data.cositasClientExtras))data.cositasClientExtras={};if(!data.champlitteClientExtras||typeof data.champlitteClientExtras!=='object'||Array.isArray(data.champlitteClientExtras))data.champlitteClientExtras={};if(!data.mideliveryClientExtras||typeof data.mideliveryClientExtras!=='object'||Array.isArray(data.mideliveryClientExtras))data.mideliveryClientExtras={};if(!Array.isArray(data.clients))data.clients=[];if(!Array.isArray(data.quickServices))data.quickServices=[];if(!data.ui||typeof data.ui!=='object')data.ui={};if(!data.ui.homeSummary||typeof data.ui.homeSummary!=='object')data.ui.homeSummary={};if(!data.ui.appSections||typeof data.ui.appSections!=='object')data.ui.appSections={};if(typeof data.ui.backupExpanded!=='boolean')data.ui.backupExpanded=false;for(let k of ['summary','history'])if(typeof data.ui.appSections[k]!=='boolean')data.ui.appSections[k]=false;for(let k of ['direct','associate','app'])if(typeof data.ui.homeSummary[k]!=='boolean')data.ui.homeSummary[k]=false;data.routes.forEach(r=>{r.orders??=[];r.status??='pendiente';r.orders.forEach(o=>{o.extras??=[];o.service??=o.shop||o.recolecta||'Sin servicio';o.serviceType=svNormalizeServiceType(o.serviceType)||svExplicitServiceType(o.service);o.pickupAddress??=o.direccionR||'';o.pickupMap??=o.ubicacionR||'';o.delivery??=o.entrega||'';o.address??=o.ubicacionE||'';o.details??=o.detalles||'';o.charge??=o.cobrar||'';o.amount=(o.amount===null||o.amount===undefined||o.amount==='')?(o.reparto===null||o.reparto===undefined||o.reparto===''?null:Number(o.reparto)):Number(o.amount);o.cancelled??=null;o.deliveryArrived??=null})});if(!data.routes.some(r=>String(r.id)===String(data.selected)))data.selected=data.routes[0]?.id??null}
 normalize();
 // Reparación no destructiva: una ruta con todos sus pedidos terminados
 // no debe permanecer como pendiente o activa por un estado antiguo.
@@ -1792,8 +1815,8 @@ function renderApps(){
 
 }
 
-let view='orders',detailId=null,previousView='suvazu',routeBrowseId=null,slideIndex=0,deliveryId=null;function openView(v,id){if(v==='caramelo'&&view!==v)svCarameloOpenSections={completed:false,clients:false};if(v==='nutribionicos'&&view!==v)svNutribionicosOpenSections={completed:false,clients:false};if(v==='midelivery'&&view!==v)svMideliveryOpenSections={completed:false,clients:false};if(view!==v)previousView=view;view=v;detailId=id??null;$('overlay').classList.add('show');document.body.style.overflow='hidden';renderView();$('overlay').scrollTop=0;svArmAndroidBack()}function closeView(){svRestore();$('overlay').classList.remove('show');document.body.style.overflow=''}
-function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
+let view='orders',detailId=null,previousView='suvazu',routeBrowseId=null,slideIndex=0,deliveryId=null;function openView(v,id){if(v==='midelivery'){v='asociados'}if(v==='caramelo'&&view!==v)svCarameloOpenSections={completed:false,clients:false};if(v==='nutribionicos'&&view!==v)svNutribionicosOpenSections={completed:false,clients:false};if(v==='midelivery'&&view!==v)svMideliveryOpenSections={completed:false,clients:false};if(view!==v)previousView=view;view=v;detailId=id??null;$('overlay').classList.add('show');document.body.style.overflow='hidden';renderView();$('overlay').scrollTop=0;svArmAndroidBack()}function closeView(){svRestore();$('overlay').classList.remove('show');document.body.style.overflow=''}
+function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='quick'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
 
 function browseRoute(id){routeBrowseId=id;slideIndex=0;openView('orders')}
 function renameRoute(id){let r=data.routes.find(x=>String(x.id)===String(id));if(!r)return;let n=prompt('Nombre de la ruta',r.name);if(n===null||!n.trim())return;r.name=n.trim();save()}
@@ -1856,7 +1879,7 @@ function renderView(){
  $('svOverlayBack').hidden=hideBackButton;
  $('overlay').classList.toggle('sv-primary',primaryModule||gestureViews.includes(view));
  $('svPullHint').hidden=!(primaryModule||gestureViews.includes(view));
- $('overlay').classList.toggle('parrillon-view',view==='parrillon');$('overlay').classList.toggle('nutribionicos-view',view==='nutribionicos');$('overlay').classList.toggle('sv-cositas-view',view==='cositas');$('overlay').classList.toggle('sv-caramelo-view',view==='caramelo');$('overlay').classList.toggle('sv-champlitte-view',view==='champlitte');$('overlay').classList.toggle('sv-midelivery-view',view==='midelivery');let title={routes:'Gestión de rutas',orders:'Servicios de la ruta',delivery:'Finalizar Servicio',detail:'Detalle del pedido',history:'Historial · Mes → Día',monthly:'Resumen mensual',hours:'Horas y demanda',asociados:'SuVaZu Asociados',apps:'Apps',parrillon:'🍗 El Parrillón',caramelo:'🍬 Mundo de Caramelo',nutribionicos:'🥗 Nutribiónicos',cositas:'🍰 Cositas Dulces',champlitte:'🧁 Champlitte',midelivery:'🚚 Mi Delivery',suvazu:'🛵 SuVaZu Repartidor',clients:'👥 Clientes',clientOrder:'Nuevo pedido · Cliente',importQuick:'📥 Importar pedido',captureRoute:'Importar servicio JSON',journeyHistory:'Rendimiento'};$('overlayTitle').textContent=title[view]||'SuVaZu';let h='';if(view==='suvazu'){svOpenModule();return}if(view==='captureRoute'){svRenderCaptureRoute();return}if(view==='journeyHistory'){$('overlayBody').innerHTML=svRenderJourneyHistory();return}if(view==='clients'){svRenderClients();return}if(view==='clientOrder'){svRenderClientOrder();return}if(view==='asociados'){
+ $('overlay').classList.toggle('parrillon-view',view==='parrillon');$('overlay').classList.toggle('nutribionicos-view',view==='nutribionicos');$('overlay').classList.toggle('sv-cositas-view',view==='cositas');$('overlay').classList.toggle('sv-caramelo-view',view==='caramelo');$('overlay').classList.toggle('sv-champlitte-view',view==='champlitte');$('overlay').classList.toggle('sv-midelivery-view',view==='midelivery');let title={routes:'Gestión de rutas',orders:'Servicios de la ruta',delivery:'Finalizar Servicio',detail:'Detalle del pedido',history:'Historial · Mes → Día',monthly:'Resumen mensual',hours:'Horas y demanda',asociados:'SuVaZu Asociados',apps:'Apps',parrillon:'🍗 El Parrillón',caramelo:'🍬 Mundo de Caramelo',nutribionicos:'🥗 Nutribiónicos',cositas:'🍰 Cositas Dulces',champlitte:'🧁 Champlitte',midelivery:'🚚 Mi Delivery',suvazu:'🛵 SuVaZu Repartidor',quick:'✓ Registro Rápido',clients:'👥 Clientes',clientOrder:'Nuevo pedido · Cliente',importQuick:'📥 Importar pedido',captureRoute:'Importar servicio JSON',journeyHistory:'Rendimiento'};$('overlayTitle').textContent=title[view]||'SuVaZu';let h='';if(view==='suvazu'){svOpenModule();return}if(view==='captureRoute'){svRenderCaptureRoute();return}if(view==='journeyHistory'){$('overlayBody').innerHTML=svRenderJourneyHistory();return}if(view==='clients'){svRenderClients();return}if(view==='quick'){$('overlayBody').innerHTML=svQuickCompletedSection();return}if(view==='clientOrder'){svRenderClientOrder();return}if(view==='asociados'){
  $('overlayBody').innerHTML=svRenderAssociateHome();svAssociateRestoreCarousel();return
 }if(view==='apps'){ $('overlayBody').innerHTML=renderApps();return }if(view==='parrillon'){$('overlayBody').innerHTML=renderParrillon();return}if(view==='caramelo'){$('overlayBody').innerHTML=svCarameloRender();return}if(view==='nutribionicos'){$('overlayBody').innerHTML=svNutribionicosRender();return}if(view==='cositas'){$('overlayBody').innerHTML=svCositasRender();return}if(view==='champlitte'){$('overlayBody').innerHTML=svChamplitteRender();return}if(view==='midelivery'){$('overlayBody').innerHTML=svMideliveryRender();return}if(view==='routes'){
 h=`<div class="panel"><div class="row"><h2>🛣️ Gestión de rutas</h2><span class="pill">${activeRoutes().length+data.appServices.filter(a=>!a.end).length} abiertas</span></div><p class="muted">Selecciona una ruta para abrir directamente sus pedidos pendientes.</p></div>`+
@@ -1979,7 +2002,6 @@ function svHomeOpenRoute(kind,id){
  if(kind==='caramelo')return openView('caramelo');
  if(kind==='nutribionicos')return openView('nutribionicos');
  if(kind==='cositas')return openView('cositas');
- if(kind==='midelivery')return openView('midelivery');
  if(kind==='partnerRoute'){ const pr=data.partnerRoutes.find(x=>String(x.id)===String(id)); return openView(['nutribionicos','cositas','champlitte','midelivery'].includes(svPartnerThemeKey(pr?.partner))?svPartnerThemeKey(pr?.partner):'caramelo'); }
  let r=data.routes.find(x=>String(x.id)===String(id));if(!r)return;
  data.selected=r.id;save();openView(r.origin==='asociados'?'asociados':'suvazu');
@@ -2039,11 +2061,11 @@ function svRenderCurrent(){
   if(q.delivered){finished.push({kind:'nutribionicos',id:q.id,module:'SuVaZu Asociados',name:'Nutribiónicos · '+q.address,date:q.date||'',when:q.delivered,extra:''});continue}
   active.push({phase:'active',kind:'nutribionicos',id:q.id,module:'SuVaZu Asociados',name:'Nutribiónicos',partner:'Nutribiónicos',meta:'Entrega pendiente · '+esc(q.address),more:`<div class="sv-home-order-preview"><b>Cliente:</b> ${esc(q.clientNumber||'Sin número')} · <b>Ganancia:</b> ${money(q.gain)}</div>`,when:q.started||''});
  }
- for(let q of data.mideliveryServices.filter(q=>!q.partnerRouteId)){
+ for(let q of data.mideliveryServices.filter(q=>!q.partnerRouteId&&!!q.delivered)){
   if(q.delivered){finished.push({kind:'midelivery',id:q.id,module:'SuVaZu Asociados',name:'Mi Delivery · '+q.address,date:q.date||'',when:q.delivered,extra:''});continue}
   active.push({phase:'active',kind:'midelivery',id:q.id,module:'SuVaZu Asociados',name:'Mi Delivery',partner:'Mi Delivery',meta:'Entrega pendiente · '+esc(q.address),more:`<div class="sv-home-order-preview"><b>Cliente:</b> ${esc(q.clientNumber||'Sin número')} · <b>Ganancia:</b> ${money(q.gain)}</div>`,when:q.started||''});
  }
- for(const r of data.partnerRoutes){
+ for(const r of data.partnerRoutes.filter(r=>svPartnerThemeKey(r.partner)!=='midelivery')){
   const orders=svPartnerOrders(r),pending=orders.filter(q=>!q.delivered),completed=orders.filter(q=>q.delivered);
   const entry={kind:'partnerRoute',id:r.id,module:'SuVaZu Asociados',name:r.partner,partner:r.partner,meta:(r.end?'Finalizada':'En curso')+' · '+pending.length+' pendiente(s) · '+completed.length+' entregado(s)',more:`<div class="sv-home-order-preview"><b>Ganancia:</b> ${money(completed.reduce((n,q)=>n+Number(q.gain||0),0))}</div>`,when:r.start||'',date:r.date||''};
   if(r.end)finished.push({...entry,phase:'finished'});else active.push({...entry,phase:'active'});
@@ -2093,6 +2115,7 @@ function svModuleStats(kind){
    orders+=delivered.length;let earned=delivered.reduce((v,o)=>v+gain(o),0);total+=earned;
    entries.push({name:r.name+(r.business?' · '+r.business:''),orders:delivered.length,amount:earned,finished:r.status==='finalizada'});
   }
+  if(kind==='direct')for(const q of svQuickServicesForDay(d)){orders++;total+=Number(q.gain)||0;entries.push({name:'Registro Rápido · '+q.client+' · '+q.service,orders:1,amount:Number(q.gain)||0,finished:true});}
   if(kind==='associate')for(let x of data.carameloServices.filter(q=>svAssociatedInDay(q,d))){
    if(!x.partnerRouteId){routes+=1;addInterval(x.started,x.delivered||now());}
    if(x.delivered){orders+=1;total+=Number(x.gain)||0}
@@ -2155,6 +2178,7 @@ function svModuleHistoryHtml(kind){let x=svModuleStats(kind);return `<details cl
 function svDirectHistoryHtml(){
  const day=svModuleDay();
  const routes=data.routes.filter(r=>r.origin!=='asociados'&&routeDate(r)===day).slice().reverse();
+ const quick=svQuickServicesForDay(day).slice().reverse();
  return `<div class="sv-direct-history-list">${routes.length?routes.map(r=>{
    const services=(r.orders||[]).filter(o=>!o.cancelled);
    const completed=services.filter(o=>o.delivered);
@@ -2170,7 +2194,7 @@ function svDirectHistoryHtml(){
          <div><b>Pedido · Detalles de la Recolecta</b><p>${esc(o.details||'Sin detalles registrados')}</p></div>
        </article>`).join(''):'<p class="sv-direct-history-empty">Sin servicios registrados en esta ruta.</p>'}</div>
    </details>`;
- }).join(''):'<p class="sv-direct-history-empty">Sin rutas registradas en esta jornada.</p>'}</div>`;
+ }).join(''):(quick.length?'':'<p class="sv-direct-history-empty">Sin rutas registradas en esta jornada.</p>')}${quick.length?`<details class="sv-direct-history-route"><summary><span class="sv-direct-history-heading"><strong>Registro Rápido</strong><small>${quick.length} servicio(s) · ${money(svQuickServicesGain(quick))}</small></span><span class="sv-direct-history-caret">⌄</span></summary><div class="sv-direct-history-contents">${quick.map(q=>`<article class="sv-direct-history-order"><div><b>Cliente</b><p>${esc(q.client)}</p></div><div><b>Servicio</b><p>${esc(q.service)}</p></div><div><b>Ganancia</b><p>${money(q.gain)}</p></div></article>`).join('')}</div></details>`:''}</div>`;
 }
 function svToggleModuleSummary(kind){data.ui??={};data.ui.homeSummary??={};data.ui.homeSummary[kind]=!data.ui.homeSummary[kind];save()}
 function svRenderModuleSummaries(){for(let kind of ['direct','associate','app']){let el=$('svSummary_'+kind),toggle=$('svToggle_'+kind),open=!!(data.ui&&data.ui.homeSummary&&data.ui.homeSummary[kind]);if(el){el.innerHTML=svModuleSummaryHtml(kind);el.hidden=!open}if(toggle){toggle.classList.toggle('open',open);let small=toggle.querySelector('b');if(small)small.textContent=open?'Ocultar':'Mostrar'}}}
@@ -2182,6 +2206,7 @@ function svRenderFinished(){let d=running()?.date||dayKey(now());let items=[];
  data.nutribionicosServices.filter(q=>q.delivered&&svAssociatedInDay(q,d)).forEach(q=>items.push({type:'🥗 Nutribiónicos',name:q.address,start:q.started,end:q.delivered,amount:Number(q.gain)||0}));
  data.cositasServices.filter(q=>q.delivered&&svAssociatedInDay(q,d)).forEach(q=>items.push({type:'🍰 Cositas Dulces',name:q.address,start:q.started,end:q.delivered,amount:Number(q.gain)||0}));
  data.champlitteServices.filter(q=>q.delivered&&svAssociatedInDay(q,d)).forEach(q=>items.push({type:'🧁 Champlitte',name:q.address,start:q.started,end:q.delivered,amount:Number(q.gain)||0}));
+ data.quickServices.filter(q=>q.date===d).forEach(q=>items.push({type:'🦁 Registro Rápido',name:q.client+' · '+q.service,start:q.created,end:q.created,amount:Number(q.gain)||0}));
  data.mideliveryServices.filter(q=>q.delivered&&svAssociatedInDay(q,d)).forEach(q=>items.push({type:'🚚 Mi Delivery',name:q.address,start:q.started,end:q.delivered,amount:Number(q.gain)||0}));
  let total=items.reduce((v,x)=>v+x.amount,0),el=$('completedServices');if(!el)return;
  el.innerHTML=`<div class="sv-stats"><div class="sv-stat"><small>Servicios / entregas</small><strong>${items.length}</strong></div><div class="sv-stat"><small>Ingresos registrados</small><strong>${money(total)}</strong></div></div><details class="sv-finished"><summary>Ver servicios terminados (${items.length})</summary>${items.length?items.slice().reverse().map(x=>`<div style="padding:9px 0;border-bottom:1px solid #e5ebe7"><b>${esc(x.type)}</b><p style="margin:5px 0">${esc(x.name)}</p><p class="muted" style="margin:5px 0">Duración: ${x.start&&x.end?duration(new Date(x.end)-new Date(x.start)):'No disponible'} · Ingreso: <b>${money(x.amount)}</b></p></div>`).join(''):'<p class="muted">Aún no hay servicios finalizados hoy.</p>'}</details>`;
@@ -2416,7 +2441,7 @@ function svCositasJSON(text){
 }
 // Prueba 1.60: un enlace directo por pedido y socio (sin descargar JSON).
 // El JSON codificado usa: {format, version, socio, id, pedido}.
-const svAssociateDirectNames={cositas:'Cositas Dulces',caramelo:'Mundo de Caramelo',champlitte:'Champlitte',nutribionicos:'Nutribiónicos',midelivery:'Mi Delivery'};
+const svAssociateDirectNames={cositas:'Cositas Dulces',caramelo:'Mundo de Caramelo',champlitte:'Champlitte',nutribionicos:'Nutribiónicos'};
 function svAssociateDirectRead(){
  const hash=location.hash||'';
  if(!hash.startsWith('#asociado='))return;
@@ -3029,7 +3054,7 @@ function svCarameloFinishDelivery(){
  catch(e){x.clientNumber=previous.clientNumber;x.charge=previous.charge;x.delivered=previous.delivered;x.tip=previous.tip;if(route)route.end=previous.routeEnd;alert('No se pudo guardar la entrega. Inténtalo nuevamente.');}
 }
 
-// Prueba 1.74 · Los cuatro asociados comparten ficha fija compacta y edición deliberada.
+// Prueba 1.75 · Los cuatro asociados comparten ficha fija compacta y edición deliberada.
 function svPartnerToggleEdit(id,show){
  const card=document.querySelector('[data-car-order="'+String(id)+'"]');if(!card)return;
  const form=card.querySelector('.sv-partner-edit-panel');if(!form)return;
@@ -3443,7 +3468,7 @@ function svAssociateRouteCards(items,showEmpty=true){
 }
 // El socio al frente define el acento de las cabeceras, sin modificar las rutas.
 let svAssociateFrontPartner='parrillon',svAssociateRestoring=false;
-function svAssociateCarouselPartners(){return ['parrillon','caramelo','midelivery','nutribionicos','cositas','champlitte']}
+function svAssociateCarouselPartners(){return ['parrillon','caramelo','nutribionicos','cositas','champlitte']}
 function svAssociateCarouselScroll(el){
  if(!el||svAssociateRestoring)return;
  const first=el.querySelector('.sv-associate-tile');
@@ -3488,9 +3513,6 @@ function svRenderAssociateHome(){
    </button>
    <button type="button" class="sv-app-tile sv-associate-tile" onclick="openView('caramelo')" aria-label="Abrir Mundo de Caramelo">
     <img class="sv-associate-partner-banner" src="./socio_caramelo.webp" alt="Mundo de Caramelo Repostería · SuVaZu" loading="lazy">
-   </button>
-   <button type="button" class="sv-app-tile sv-associate-tile" onclick="openView('midelivery')" aria-label="Abrir Mi Delivery">
-    <img class="sv-associate-partner-banner" src="./socio_midelivery.png" alt="Mi Delivery · SuVaZu" loading="lazy">
    </button>
    <button type="button" class="sv-app-tile sv-associate-tile" onclick="openView('nutribionicos')" aria-label="Abrir Nutribiónicos">
     <img class="sv-associate-partner-banner" src="./socio_nutribionicos.png" alt="Nutribiónicos · SuVaZu" loading="lazy">
@@ -3614,12 +3636,74 @@ function svDirectSection(section,title,body){
   <div class="sv-associate-content" id="svDirect_${section}" ${open?'':'hidden'}>${body}</div>
  </section>`;
 }
+
+// Prueba 1.75 · Registro independiente de servicios ya realizados.
+let svQuickEditing=null;
+function svQuickServicesForDay(date){return data.quickServices.filter(x=>x.date===date)}
+function svQuickServicesGain(items){return items.reduce((n,x)=>n+(Number(x.gain)||0),0)}
+function svQuickRefresh(){if(view==='quick'){$('overlayBody').innerHTML=svQuickCompletedSection()}else svOpenModule()}
+function svQuickResetEdit(){svQuickEditing=null;svQuickRefresh()}
+function svQuickSaveCompleted(){
+ const client=String($('svQuickClient')?.value||'').trim();
+ const service=String($('svQuickService')?.value||'').trim();
+ const raw=String($('svQuickGain')?.value||'').trim();
+ const gain=Number(raw);
+ if(!client||!service)return alert('Indica cliente y servicio.');
+ if(client.length>120||service.length>180)return alert('El nombre del cliente o servicio es demasiado largo.');
+ if(raw===''||!Number.isFinite(gain)||gain<0||gain>1000000)return alert('Indica una ganancia válida.');
+ if(svQuickEditing!==null){
+  const q=data.quickServices.find(x=>String(x.id)===String(svQuickEditing));
+  if(!q)return alert('El servicio ya no está registrado.');
+  const before={client:q.client,service:q.service,gain:q.gain};
+  Object.assign(q,{client,service,gain});
+  try{save()}catch(e){Object.assign(q,before);return alert('No se pudo guardar. Los datos anteriores permanecen intactos.');}
+  svQuickEditing=null;toast('Servicio actualizado');
+ }else{
+  const stamp=now();const q={id:uid(),client,service,gain,created:stamp,date:dayKey(stamp)};
+  data.quickServices.push(q);
+  try{save()}catch(e){data.quickServices=data.quickServices.filter(x=>x!==q);return alert('No se pudo guardar el servicio.');}
+  toast('Servicio registrado · '+money(gain));
+ }
+ svQuickRefresh();
+}
+function svQuickEditCompleted(id){
+ if(!data.quickServices.some(x=>String(x.id)===String(id)))return;
+ svQuickEditing=String(id);svQuickRefresh();
+ requestAnimationFrame(()=>document.getElementById('svQuickCompleted')?.scrollIntoView({block:'start',behavior:'smooth'}));
+}
+function svQuickDeleteCompleted(id){
+ const item=data.quickServices.find(x=>String(x.id)===String(id));if(!item)return;
+ if(!confirm('¿Eliminar el servicio de '+item.client+' por '+money(item.gain)+'?\nSe descontará del balance.'))return;
+ data.quickServices=data.quickServices.filter(x=>String(x.id)!==String(id));
+ try{save()}catch(e){data.quickServices.push(item);return alert('No se pudo eliminar el servicio.');}
+ if(String(svQuickEditing)===String(id))svQuickEditing=null;
+ svQuickRefresh();toast('Registro eliminado');
+}
+function svQuickCompletedSection(){
+ const edit=data.quickServices.find(x=>String(x.id)===String(svQuickEditing));
+ const list=data.quickServices.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
+ const today=svQuickServicesForDay(dayKey(now()));
+ return `<section class="panel sv-quick-panel" id="svQuickCompleted">
+   <div class="sv-quick-heading"><span class="sv-quick-symbol">✓</span><div><h2>Registro Rápido</h2><p>Servicios realizados · Sin crear una ruta</p></div></div>
+   <form class="sv-quick-form" onsubmit="event.preventDefault();svQuickSaveCompleted()">
+    <label>Cliente<input id="svQuickClient" required maxlength="120" autocomplete="off" placeholder="¿A quién atendí?" value="${esc(edit?.client||'')}"></label>
+    <label>Servicio<input id="svQuickService" required maxlength="180" autocomplete="off" placeholder="¿Qué servicio realicé?" value="${esc(edit?.service||'')}"></label>
+    <label>Ganancia ($)<input id="svQuickGain" required type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="0.00" value="${edit?esc(edit.gain):''}"></label>
+    <button type="submit" class="full">${edit?'✓ Guardar cambios':'✓ Registrar servicio'}</button>
+    ${edit?'<button type="button" class="secondary full" onclick="svQuickResetEdit()">Cancelar edición</button>':''}
+   </form>
+   <div class="sv-quick-today"><span>Hoy · ${today.length} servicio${today.length===1?'':'s'}</span><strong>${money(svQuickServicesGain(today))}</strong></div>
+   <details class="sv-quick-history"><summary>Historial de registros (${list.length})</summary>
+    ${list.map(q=>`<div class="sv-quick-history-row"><div><strong>${esc(q.client)}</strong><span>${esc(q.service)}</span><small>${esc(dt(q.created))}</small></div><strong>${money(q.gain)}</strong><div class="sv-quick-actions"><button type="button" class="secondary" onclick="svQuickEditCompleted(${svHomeId(q.id)})">Modificar</button><button type="button" class="secondary" onclick="svQuickDeleteCompleted(${svHomeId(q.id)})">Eliminar</button></div></div>`).join('')||'<p class="muted">Todavía no hay registros rápidos.</p>'}
+   </details>
+  </section>`;
+}
 function svOpenModule(){
  const area=$('overlayBody');
  const summary=svDirectSection('summary','Resumen de Repartidor',svModuleSummaryHtml('direct'));
  const manage=svModuleRouteManageHtml('direct');
  const history=svDirectSection('history','Historial de Rutas',svDirectHistoryHtml());
- area.innerHTML=`<div class="sv-associate-home sv-direct-home">${summary}${manage}${history}<section class="panel"><button class="secondary full" onclick="openView('clients')">👥 Clientes SuVaZu</button></section></div>`;
+ area.innerHTML=`<div class="sv-associate-home sv-direct-home">${summary}${svQuickCompletedSection()}${manage}${history}<section class="panel"><button class="secondary full" onclick="openView('clients')">👥 Clientes SuVaZu</button></section></div>`;
 }
 
 
@@ -3654,7 +3738,7 @@ function svDecodeLink(){
  }catch(e){alert('No se pudo interpretar el enlace: '+e.message)}
 }
 
-// Prueba 1.74 · Direct link #pedido=: auto-registro sin archivo ni pasos extra cuando la ruta es inequívoca.
+// Prueba 1.75 · Direct link #pedido=: auto-registro sin archivo ni pasos extra cuando la ruta es inequívoca.
 function sv170ImportDirectLink(){
  const batch=svQuickDraft;
  if(!svQuickFromLink||!batch?.length||!running())return false;
@@ -3890,6 +3974,7 @@ function toggleDailyResults(){let details=$('resultsDetails'),btn=$('resultsTogg
 // Desglose operativo conservando el origen de cada registro.
 function svPerformanceDrilldown(date){
  const direct=data.routes.filter(r=>routeDate(r)===date);
+ const quick=svQuickServicesForDay(date);
  const partners=data.partnerRoutes.filter(r=>svAssociatedDay(r)===date);
  const apps=data.appServices.filter(a=>appDate(a)===date);
  const parr=data.parrillon.filter(p=>p.date===date);
@@ -3901,6 +3986,7 @@ function svPerformanceDrilldown(date){
   const lines=(r.orders||[]).map(o=>serviceRow(o.service||o.shop,o.delivery,o.details,o.charge,gain(o),o.delivered?'Entregado':o.cancelled?'Cancelado':'Pendiente'));
   blocks.push(routeCard((r.name||'Ruta')+(r.origin==='asociados'?' · '+(r.business||'Asociados'):''),routeGain(r),lines));
  }
+ if(quick.length)blocks.push(routeCard('Registro Rápido',svQuickServicesGain(quick),quick.map(q=>`<div class="sv-metric-service"><strong>${esc(q.client)}</strong><p><b>Servicio:</b> ${esc(q.service)}</p><p><b>Ganancia:</b> ${money(q.gain)} · Realizado</p></div>`)));
  for(const r of partners){
   const all=[...data.carameloServices,...data.nutribionicosServices,...data.cositasServices,...data.champlitteServices,...data.mideliveryServices].filter(q=>String(q.partnerRouteId)===String(r.id));
   const lines=all.map(q=>serviceRow(r.partner||q.partner||'Asociado',q.direccion||q.delivery||q.address,q.referencia||'',q.cobrar, q.delivered?Number(q.gain)||0:0,q.delivered?'Entregado':'Pendiente'));
@@ -3930,7 +4016,7 @@ function svHistorySelect(type){svJourneyHistoryType=type;svJourneyHistoryChoice=
 function svHistoryChoose(v){svJourneyHistoryChoice=v;renderView()}
 function svRenderJourneyHistory(){
  const t=svJourneyHistoryType;
- const dates=[...new Set([...(data.journeys||[]).map(j=>j.date),...data.routes.map(r=>routeDate(r)),...data.appServices.map(a=>appDate(a)),...data.partnerRoutes.map(r=>svAssociatedDay(r)),...data.carameloServices.map(r=>svAssociatedDay(r)),...data.nutribionicosServices.map(r=>svAssociatedDay(r)),...data.cositasServices.map(r=>svAssociatedDay(r)),...data.champlitteServices.map(r=>svAssociatedDay(r)),...data.mideliveryServices.map(r=>svAssociatedDay(r)),...data.parrillon.map(r=>r.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)))];
+ const dates=[...new Set([...(data.journeys||[]).map(j=>j.date),...data.routes.map(r=>routeDate(r)),...data.appServices.map(a=>appDate(a)),...data.partnerRoutes.map(r=>svAssociatedDay(r)),...data.carameloServices.map(r=>svAssociatedDay(r)),...data.nutribionicosServices.map(r=>svAssociatedDay(r)),...data.cositasServices.map(r=>svAssociatedDay(r)),...data.champlitteServices.map(r=>svAssociatedDay(r)),...data.mideliveryServices.map(r=>svAssociatedDay(r)),...data.quickServices.map(r=>r.date),...data.parrillon.map(r=>r.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)))];
  const periods=[...new Set(dates.map(d=>svHistoryPeriod(d,t)).filter(Boolean))].sort().reverse();
  const selected=periods.includes(svJourneyHistoryChoice)?svJourneyHistoryChoice:periods[0];
  if(!selected)return `<section class="sv-history-panel"><div class="sv-history-choice"><button onclick="svHistorySelect('week')" class="${t==='week'?'is-selected':''}">Semana</button><button onclick="svHistorySelect('month')" class="${t==='month'?'is-selected':''}">Mes</button></div><p class="muted">Todavía no hay jornadas registradas.</p></section>`;
@@ -3942,6 +4028,7 @@ function svRenderJourneyHistory(){
  const cars=data.carameloServices.filter(r=>inPeriod(svAssociatedDay(r)));
  const nutris=data.nutribionicosServices.filter(r=>inPeriod(svAssociatedDay(r)));
  const mids=data.mideliveryServices.filter(r=>inPeriod(svAssociatedDay(r)));
+ const quick=data.quickServices.filter(r=>inPeriod(r.date));
  const pars=data.parrillon.filter(r=>inPeriod(r.date));
  const direct=rs.reduce((sum,r)=>sum+r.orders.filter(o=>o.delivered&&!o.cancelled).length,0);
  const earnedDirect=rs.reduce((sum,r)=>sum+r.orders.reduce((v,o)=>v+gain(o),0),0);
@@ -3952,8 +4039,8 @@ function svRenderJourneyHistory(){
  const appEarn=apps.filter(a=>a.end&&a.closeComplete).reduce((v,a)=>v+appGrand(a),0);
  const parEarn=pars.filter(p=>p.end).reduce((v,p)=>v+parTotal(p),0);
  const allRoutes=rs.length+assRoutes.length+cars.filter(x=>!x.partnerRouteId).length+nutris.filter(x=>!x.partnerRouteId).length+mids.filter(x=>!x.partnerRouteId).length+pars.length+apps.length;
- const allServices=direct+associatedCompleted.length+parOrders+appOrders;
- const earned=earnedDirect+associateEarn+parEarn+appEarn;
+ const allServices=direct+quick.length+associatedCompleted.length+parOrders+appOrders;
+ const earned=earnedDirect+svQuickServicesGain(quick)+associateEarn+parEarn+appEarn;
  const worked=js.reduce((v,j)=>v+workMs(j),0);
  const finished=js.filter(j=>j.end).length;
  const detailDays=dates.filter(inPeriod).sort().reverse();
@@ -4007,7 +4094,7 @@ let cositasDone=data.cositasServices.filter(q=>q.delivered&&svAssociatedInDay(q,
 let cositasDay=cositasDone.reduce((v,q)=>v+(Number(q.gain)||0),0);
 let champlitteDone=data.champlitteServices.filter(q=>q.delivered&&svAssociatedInDay(q,d));let champlitteDay=champlitteDone.reduce((v,q)=>v+(Number(q.gain)||0),0);
 let mideliveryDone=data.mideliveryServices.filter(q=>q.delivered&&svAssociatedInDay(q,d));let mideliveryDay=mideliveryDone.reduce((v,q)=>v+(Number(q.gain)||0),0);
-let day=directDay+appsDay+parrBase+parrTips+carameloDay+nutribionicosDay+cositasDay+champlitteDay+mideliveryDay;
+let day=directDay+appsDay+parrBase+parrTips+carameloDay+nutribionicosDay+cositasDay+champlitteDay+mideliveryDay+svQuickServicesGain(svQuickServicesForDay(d));
 const validMs=x=>{let t=new Date(x).getTime();return Number.isFinite(t)?t:null};
 const serviceIntervals=[];
 let directMs=0,appMs=0,parMs=0;
@@ -4030,7 +4117,7 @@ let idleMs=Math.max(0,workTotal-serviceMs);
 let appOrders=finishedApps.reduce((n,a)=>n+(a.closeComplete?Number(a.reportedOrders??a.items.length):a.items.length),0);
 let allAppStats=svModuleStats('app');
 let servicesTotal=['direct','associate','app'].reduce((sum,kind)=>sum+svModuleStats(kind).orders,0);
-// Prueba 1.74: espera y servicio independientes, jornada = suma de ambos, sin reinicios al cambiar de ruta.
+// Prueba 1.75: espera y servicio independientes, jornada = suma de ambos, sin reinicios al cambiar de ruta.
 const balanceMetric=(kind,label,value,icon)=>`<div class="sv-balance-metric sv-balance-${kind}"><div class="sv-balance-icon" aria-hidden="true">${icon}</div><div class="sv-balance-label">${label}</div><strong class="sv-balance-number">${value}</strong></div>`;
 $('dashboard').innerHTML=`<div class="sv-balance-grid" aria-label="Balance general del día">
 ${balanceMetric('money','Ganancias',money(day),'$')}
@@ -4435,7 +4522,7 @@ function renderParrillon(){
 }
 function initParMap(){}
 
-function backupCounts(obj){return {routes:obj.routes.length,particular:obj.routes.reduce((n,r)=>n+r.orders.length,0),apps:(obj.appServices||[]).length,appOrders:(obj.appServices||[]).reduce((n,a)=>n+a.items.length,0),journeys:(obj.journeys||[]).length,parrillon:(obj.parrillon||[]).length,caramelo:(obj.carameloServices||[]).length,nutribionicos:(obj.nutribionicosServices||[]).length,midelivery:(obj.mideliveryServices||[]).length,partnerRoutes:(obj.partnerRoutes||[]).length}}
+function backupCounts(obj){return {routes:obj.routes.length,particular:obj.routes.reduce((n,r)=>n+r.orders.length,0),apps:(obj.appServices||[]).length,appOrders:(obj.appServices||[]).reduce((n,a)=>n+a.items.length,0),journeys:(obj.journeys||[]).length,parrillon:(obj.parrillon||[]).length,caramelo:(obj.carameloServices||[]).length,nutribionicos:(obj.nutribionicosServices||[]).length,midelivery:(obj.mideliveryServices||[]).length,quick:(obj.quickServices||[]).length,partnerRoutes:(obj.partnerRoutes||[]).length}}
 function backupValid(obj){
  if(!obj||typeof obj!=='object'||!Array.isArray(obj.routes)||!obj.routes.every(r=>r&&Array.isArray(r.orders)))throw Error('No es un respaldo SuVaZu válido (rutas).');
  if(obj.journeys!==undefined&&!Array.isArray(obj.journeys))throw Error('El registro de jornadas no es válido.');
@@ -4444,13 +4531,14 @@ function backupValid(obj){
  if(obj.carameloServices!==undefined&&(!Array.isArray(obj.carameloServices)||!obj.carameloServices.every(q=>q&&typeof q==='object')))throw Error('El registro de Mundo de Caramelo no es válido.');
  if(obj.nutribionicosServices!==undefined&&(!Array.isArray(obj.nutribionicosServices)||!obj.nutribionicosServices.every(q=>q&&typeof q==='object')))throw Error('El registro de Nutribiónicos no es válido.');
  if(obj.mideliveryServices!==undefined&&(!Array.isArray(obj.mideliveryServices)||!obj.mideliveryServices.every(q=>q&&typeof q==='object')))throw Error('El registro de Mi Delivery no es válido.');
+ if(obj.quickServices!==undefined&&(!Array.isArray(obj.quickServices)||!obj.quickServices.every(q=>q&&typeof q==='object'&&typeof q.client==='string'&&typeof q.service==='string'&&Number.isFinite(Number(q.gain)))))throw Error('El Registro Rápido no es válido.');
  if(obj.carameloClientExtras!==undefined&&(!obj.carameloClientExtras||typeof obj.carameloClientExtras!=='object'||Array.isArray(obj.carameloClientExtras)))throw Error('Las fichas de clientes de Mundo de Caramelo no son válidas.');
  if(obj.appServices!==undefined&&(!Array.isArray(obj.appServices)||!obj.appServices.every(a=>a&&Array.isArray(a.items))))throw Error('El registro de Apps no es válido.');
  return obj
 }
 function backupStatus(){
  let el=$('backupStatus');if(!el)return;
- let n=backupCounts(data);el.textContent=`En este navegador: ${n.routes} rutas · ${n.particular} pedidos particulares · ${n.apps} servicios de Apps (${n.appOrders} pedidos) · ${n.journeys} jornadas · ${n.parrillon} servicios de El Parrillón · ${n.caramelo} servicios de Mundo de Caramelo · ${n.nutribionicos} servicios de Nutribiónicos · ${n.midelivery} servicios de Mi Delivery · ${n.partnerRoutes} rutas de socios · ${data.clients.length} clientes guardados.`;
+ let n=backupCounts(data);el.textContent=`En este navegador: ${n.routes} rutas · ${n.particular} pedidos particulares · ${n.apps} servicios de Apps (${n.appOrders} pedidos) · ${n.journeys} jornadas · ${n.parrillon} servicios de El Parrillón · ${n.caramelo} servicios de Mundo de Caramelo · ${n.nutribionicos} servicios de Nutribiónicos · ${n.midelivery} servicios históricos de Mi Delivery · ${n.quick} registros rápidos · ${n.partnerRoutes} rutas de socios · ${data.clients.length} clientes guardados.`;
 }
 function exportData(){
  try{
@@ -4467,7 +4555,7 @@ function previewBackup(){
  reader.onload=()=>{try{let obj=backupValid(JSON.parse(String(reader.result).replace(/^\uFEFF/,''))),n=backupCounts(obj);
  pendingBackup=obj;
  let stamp=obj._backup?.createdAt?` · Creado: ${dt(obj._backup.createdAt)}`:' · Respaldo anterior (sin fecha de exportación)';
- el.textContent=`Archivo: ${f.name}${stamp}. Contiene ${n.routes} rutas, ${n.particular} particulares, ${n.apps} servicios de Apps (${n.appOrders} pedidos), ${n.journeys} jornadas, ${n.caramelo} servicios de Mundo de Caramelo y ${n.midelivery} servicios de Mi Delivery.`;
+ el.textContent=`Archivo: ${f.name}${stamp}. Contiene ${n.routes} rutas, ${n.particular} particulares, ${n.apps} servicios de Apps (${n.appOrders} pedidos), ${n.journeys} jornadas, ${n.caramelo} servicios de Mundo de Caramelo y ${n.midelivery} servicios de Mi Delivery, además de ${n.quick} registros rápidos.`;
  }catch(e){el.textContent='Archivo no válido: '+e.message}};
  reader.readAsText(f)
 }
