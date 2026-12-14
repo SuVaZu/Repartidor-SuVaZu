@@ -1,5 +1,5 @@
-// Repartidor SuVaZu 1.84: actualización coherente y uso sin conexión.
-const CACHE = 'suvazu-shell-v184';
+// Repartidor SuVaZu 1.85: actualización coherente y uso sin conexión.
+const CACHE = 'suvazu-shell-v185';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './suvazu_logo.png', './parrillon_logo.png', './socio_parrillon.webp', './socio_caramelo.webp', './socio_nutribionicos.png','./socio_cositas_dulces.png', './socio_champlitte.png', './socio_tacos_david.webp', './socio_lucca_price.webp', './socio_mundo_verde.webp', './apps_icon.png',
   './app_didi.webp', './app_uber.webp', './app_rappi.webp', './app_indrive.webp',
