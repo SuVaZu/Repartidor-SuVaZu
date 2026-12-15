@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.84</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.84.1</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png"><style>
@@ -1498,7 +1498,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
     <div class="sv-gate-backup-body"><section class="panel sv-backup-panel"><button type="button" id="svBackupToggle" class="sv-backup-toggle" onclick="svToggleBackup()" aria-controls="svBackupContent" aria-expanded="false"><span>🔒 Respaldo &amp; Restauración</span><span class="sv-backup-state">Mostrar <span class="sv-backup-arrow">⌄</span></span></button><div id="svBackupContent" hidden><p class="muted">Tus datos se guardan en este navegador, no en una cuenta en la nube. Descarga un respaldo después de cada jornada y antes de actualizar el archivo HTML.</p><div id="backupStatus" class="hint">Verificando registros…</div><div class="wrap" style="margin-top:10px"><button onclick="exportData()">⬇ Descargar respaldo JSON</button></div><label style="display:block;margin-top:12px">Recuperar registros desde un archivo JSON<input type="file" id="importFile" accept=".json,application/json" onchange="previewBackup()"></label><div id="backupPreview" class="muted">Selecciona un archivo para revisar su contenido antes de restaurarlo.</div><button class="secondary full" style="margin-top:10px" onclick="importData()">↥ Restaurar respaldo</button><p class="hint">⚠️ Restaurar reemplaza los registros de este navegador. Antes de hacerlo, descarga un respaldo de los datos actuales. Guarda los archivos JSON en una carpeta segura; pueden contener datos de tus clientes.</p></div></section></div>
   </section>
 </div>
-<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.84</span></header><div id="toast"></div><main>
+<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.84.1</span></header><div id="toast"></div><main>
 <section class="panel sv-home-routes" id="serviceCurrent"><div class="row sv-home-routes-header"><h2>Rutas Activas</h2><span class="pill" id="serviceStatus"><span class="sv-route-dot" aria-hidden="true"></span><span id="svRouteCount">0 rutas</span></span></div><div id="currentServiceBody"></div></section>
 <section class="module-panel sv-banner-card sv-banner-direct"><button type="button" class="module-link sv-illustrated-link" onclick="openView('suvazu')" aria-label="Abrir SuVaZu Repartidor"><img class="sv-illustrated-banner" src="./home_repartidor.webp" alt="SuVaZu Repartidor"></button><div class="sv-banner-stats" aria-label="Resultados del día de SuVaZu Repartidor"><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-money" aria-hidden="true">$</span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Ganancias del día</span><strong id="svBannerEarn_direct" class="sv-banner-stat-value">$0.00</strong></div></div><span class="sv-banner-divider" aria-hidden="true"></span><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-orders" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Pedidos del día</span><strong id="svBannerOrders_direct" class="sv-banner-stat-value">0</strong></div></div></div></section>
 <details id="svQuickDirectHome" class="sv-home-quick sv-home-quick-direct" ontoggle="if(this.open)svQuickRefreshHome()">
@@ -1843,14 +1843,14 @@ const appFind=id=>data.appServices.find(a=>String(a.id)===String(id));
 const appRouteNumber=a=>a.routeNumber||data.appServices.filter(x=>x.app===a.app&&(new Date(x.created).getTime()<=new Date(a.created).getTime())).length||1;
 const appRouteLabel=a=>a.app+' · Ruta '+appRouteNumber(a);
 const appTime=()=>{let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-function openApps(){returnApps=false;appScreen='home';openView('apps')}
+function openApps(){appResultsEditing=false;returnApps=false;appScreen='home';openView('apps')}
 function chooseApp(name){
  if(!running())return alert('Primero inicia tu jornada.');if(!appNames.includes(name))return;
  let a=data.appServices.find(a=>a.app===name&&!a.end);
  if(!a){let next=data.appServices.filter(x=>x.app===name).reduce((m,x)=>Math.max(m,appRouteNumber(x)),0)+1;a={id:uid(),app:name,routeNumber:next,created:now(),journeyDate:running().date,startTime:appTime(),endTime:'',gain:null,appTips:null,extras:0,items:[],end:null,closeComplete:false,collectedApp:null,collectedReal:null};data.appServices.push(a);save()}
  appId=a.id;appScreen='service';openView('apps');
 }
-function appEditClosed(id){let a=appFind(id);if(!a)return;appId=a.id;appCloseIndex=0;appCloseDraft=null;appCloseDraftId=null;appCloseStep=2;appScreen='service';openView('apps')}
+function appEditClosed(id){appResultsEditing=false;let a=appFind(id);if(!a)return;appId=a.id;appCloseIndex=0;appCloseDraft=null;appCloseDraftId=null;appCloseStep=2;appScreen='service';openView('apps')}
 function appTogglePayment(){let el=$('appPaymentForm'),btn=$('appPaymentToggle');if(!el||!btn)return;let open=el.hidden;el.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'− Ocultar pago a tienda':'＋ Registra Pago a Tienda'}
 function appAddItem(){
  let a=appFind(appId);if(!a||a.end)return;
@@ -1953,8 +1953,8 @@ function appCloseFinishCapture(){
  const old={closingOrders:a.closingOrders,reportedOrders:a.reportedOrders,gain:a.gain,appTips:a.appTips,collectedApp:a.collectedApp,collectedReal:a.collectedReal,cashBalanceMode:a.cashBalanceMode,closeComplete:a.closeComplete,closingDraft:a.closingDraft};
  Object.assign(a,{closingOrders:orders,reportedOrders:orders.length,gain:gross-tips,appTips:tips,collectedApp:0,collectedReal:0,cashBalanceMode:'registered',closeComplete:true});
  delete a.closingDraft;
- try{save();appScreen='home';appCloseDraft=null;appCloseDraftId=null;appCloseIndex=0;toast('Captura de ruta finalizada');}
- catch(e){Object.assign(a,old);alert('No se pudo guardar la captura. Revisa el espacio de almacenamiento.');}
+ try{appScreen='home';save();appCloseDraft=null;appCloseDraftId=null;appCloseIndex=0;$('overlay').scrollTop=0;toast('Captura de ruta finalizada');}
+ catch(e){appScreen='service';Object.assign(a,old);alert('No se pudo guardar la captura. Revisa el espacio de almacenamiento.');}
 }
 function appCloseBody(a){
  appCloseInit(a);
@@ -1969,6 +1969,33 @@ function appCloseBody(a){
  ${n>1?`<div class="sv-app-pager">${appCloseDraft.map((_,i)=>`<button type="button" class="${i===appCloseIndex?'on':''}" onclick="appCloseMove(${i-appCloseIndex})" aria-label="Editar pedido ${i+1}">${i+1}</button>`).join('')}</div>`:''}
  <div class="sv-app-capture-actions"><button type="button" class="secondary full" onclick="appCloseAddOrder()">＋ Agregar otro pedido</button><button type="button" class="full" onclick="appCloseFinishCapture()">✓ Finalizar captura de la ruta</button></div>`;
 }
+// Prueba 1.84.1: edición deliberada de resultados guardados, sin reabrir la ruta.
+let appResultsEditing=false;
+function appResultsEdit(){appResultsEditing=true;renderView();$('overlay').scrollTop=0;}
+function appResultsCancel(){appResultsEditing=false;renderView();}
+function appResultsFields(a){
+ const fields=[];
+ const add=(obj,key,label,value)=>fields.push({obj,key,label,value:value??obj[key]??0});
+ if(Array.isArray(a.closingOrders)&&a.closingOrders.length){
+  a.closingOrders.forEach((o,i)=>{const prefix='Pedido '+(i+1)+' · ';add(o,'totalEarnings',prefix+'Pago sin propina',num(o.totalEarnings)-num(o.appTipAmount));add(o,'appTipAmount',prefix+'Propina en la app');add(o,'collectedApp',prefix+'Cobré en la app');if(a.cashBalanceMode!=='registered')add(o,'collectedReal',prefix+'Cobré en efectivo');});
+ }else{add(a,'gain','Pago en la app sin propina');add(a,'appTips','Propina en la app');add(a,'collectedApp','Cobré en la app');add(a,'collectedReal','Cobré en efectivo');}
+ (a.items||[]).forEach((o,i)=>{add(o,'paidApp','Pago a tienda '+(i+1)+' · según app');add(o,'paidReal','Pago a tienda '+(i+1)+' · real');if(a.cashBalanceMode!=='registered'&&!Array.isArray(a.closingOrders)){add(o,'collectedApp','Cobro '+(i+1)+' · según app');add(o,'collectedReal','Cobro '+(i+1)+' · real');}});
+ if(a.cashBalanceMode==='registered')(a.customerCashPayments||[]).forEach((o,i)=>add(o,'amount','Efectivo recibido '+(i+1)));
+ return fields;
+}
+function appResultsEditor(a){return `<div class="panel"><h2>${esc(appRouteLabel(a))}</h2><h3>Modificar resultados</h3><p class="muted">Edita únicamente los importes necesarios. Si recibiste una propina después, agrega su importe sin cambiar el pago base.</p>${appResultsFields(a).map((f,i)=>`<label>${esc(f.label)} ($)<input id="appEditValue${i}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(String(f.value))}"></label>`).join('')}${a.cashBalanceMode==='registered'?'<label>Efectivo recibido adicional ($)<input id="appEditExtraCash" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>':''}<button class="full" onclick="appResultsSave()">✓ Guardar cambios</button><button class="secondary full" onclick="appResultsCancel()">Cancelar</button></div>`;}
+function appResultsSave(){
+ const a=appFind(appId);if(!a||!a.end||!a.closeComplete||!appResultsEditing)return;
+ const fields=appResultsFields(a), values=[];
+ for(let i=0;i<fields.length;i++){const raw=$('appEditValue'+i)?.value.trim();if(!raw||!Number.isFinite(Number(raw))||Number(raw)<0)return alert('Revisa: '+fields[i].label);values.push(Math.round(Number(raw)*100)/100);}
+ const extra=$('appEditExtraCash')?.value.trim()??'0';if(!extra||!Number.isFinite(Number(extra))||Number(extra)<0)return alert('Revisa el efectivo adicional.');
+ const old=JSON.parse(JSON.stringify(a));
+ fields.forEach((f,i)=>f.obj[f.key]=values[i]);
+ if(Array.isArray(a.closingOrders)&&a.closingOrders.length){let gain=0,tips=0;a.closingOrders.forEach(o=>{gain+=num(o.totalEarnings);tips+=num(o.appTipAmount);o.hasAppTip=num(o.appTipAmount)>0;o.totalEarnings=Math.round((num(o.totalEarnings)+num(o.appTipAmount))*100)/100;});a.gain=Math.round(gain*100)/100;a.appTips=Math.round(tips*100)/100;}
+ if(a.cashBalanceMode==='registered'&&Number(extra)>0){a.customerCashPayments??=[];a.customerCashPayments.push({id:uid(),amount:Math.round(Number(extra)*100)/100,date:now(),type:'customerCash'});}
+ appResultsEditing=false;
+ try{save();toast('Resultados actualizados');}catch(e){Object.keys(a).forEach(k=>delete a[k]);Object.assign(a,old);appResultsEditing=true;alert('No se pudieron guardar los cambios.');}
+}
 function appRouteTime(a){let n=(a.end?new Date(a.end).getTime():Date.now())-new Date(a.created).getTime();return svDuration(Number.isFinite(n)?n:0)}
 function appToggleSection(section){if(!['summary','history'].includes(section))return;data.ui??={};data.ui.appSections??={};data.ui.appSections[section]=!data.ui.appSections[section];save()}
 function appSectionOpen(section){return !!(data.ui&&data.ui.appSections&&data.ui.appSections[section])}
@@ -1977,10 +2004,11 @@ function renderApps(){
  if(appScreen==='home'){let active=data.appServices.filter(a=>!a.end);let colors={DiDi:'#f47a16',Uber:'#292929',Rappi:'#ee363e',inDrive:'#619c08'};return `<div class="panel sv-app-section">${appSectionButton('summary','Resumen de Apps')}<div id="svAppSection_summary" ${appSectionOpen('summary')?'':'hidden'}>${svModuleSummaryHtml('app')}</div></div><div class="panel"><h2>Selecciona una aplicación</h2><div class="sv-app-carousel" aria-label="Desliza para elegir una aplicación">${appNames.map(n=>`<button class="sv-app-tile" onclick="chooseApp('${n}')" aria-label="Elegir ${n}"><img src="./app_${n.toLowerCase()}.webp" alt="${n}">${active.some(a=>a.app===n)?'<span class="sv-app-active">● Ruta activa</span>':''}<span class="sv-app-start">▶ ${active.some(a=>a.app===n)?'Continuar':'Iniciar'}</span></button>`).join('')}</div></div><div class="panel sv-app-section">${appSectionButton('history','Historial de Rutas')}<div id="svAppSection_history" ${appSectionOpen('history')?'':'hidden'}>${data.appServices.filter(a=>a.end).slice().reverse().map(a=>`<div class="sv-app-history"><img class="sv-app-history-icon" src="./app_${a.app.toLowerCase()}.webp" alt="${esc(a.app)}"><div class="sv-app-history-info"><div class="sv-app-history-number" style="color:${colors[a.app]||'#17382e'}">#${esc(String(appRouteNumber(a)))}</div><div class="sv-app-history-date">${esc(appDate(a))}</div><div class="sv-app-history-status">${a.closeComplete?'Registro completo':'Resultados pendientes'}</div></div><button class="secondary" onclick="appEditClosed(${a.id})">${a.closeComplete?'Ver':'Completar'}</button></div>`).join('')||'<p class="muted">Sin rutas finalizadas.</p>'}</div></div>`}
  let a=appFind(appId);if(!a){appScreen='home';return renderApps()}let closed=!!a.end,finished=!!a.closeComplete;
  if(finished){
+  if(appResultsEditing)return appResultsEditor(a);
   const startTime=esc(a.startTime||dt(a.created));
   const endTime=a.end?new Date(a.end).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false}):'—';
   const rows=[[a.cashBalanceMode==='registered'?'Diferencia de efectivo':'Propinas en Efectivo',money(appTotals(a).tip)],['Propinas en la App',money(num(a.appTips))],['Pago en la App',money(num(a.gain))]];
-  return `<div class="panel"><h2>${esc(appRouteLabel(a))}</h2><p class="muted">Finalizada · Resultados completos</p>
+  return `<div class="panel"><h2>${esc(appRouteLabel(a))}</h2><p class="muted">Finalizada · Resultados completos</p><button class="secondary full" onclick="appResultsEdit()">✎ Modificar resultados</button>
   <div style="background:#edf2ee;border-radius:14px;text-align:center;padding:16px;margin:16px 0"><h2 style="margin:0 0 9px">${esc(a.reportedOrders??a.items.length)} Pedidos</h2><strong>${startTime} → ${esc(endTime)}</strong></div>
   ${a.cashBalanceMode==='registered'?`<div class="panel"><h3>Balance final de efectivo</h3><p>Recibido de clientes: <b>${money(appCashBalance(a).received)}</b></p><p>Pagado a tiendas: <b>${money(appCashBalance(a).paid)}</b></p><p>Saldo de efectivo: <b>${money(appCashBalance(a).net)}</b></p><p>Saldo según la app: <b>${money(appCashBalance(a).expectedNet)}</b></p><p><b>Diferencia: ${money(appCashBalance(a).difference)}</b></p><p class="muted">Esta diferencia puede incluir propinas o ajustes. El dinero recibido de clientes no se suma otra vez como ganancia.</p></div>`:(a.customerCashPayments||[]).length?`<div class="panel"><b>Cobros del cliente en efectivo:</b> ${money(a.customerCashPayments.reduce((sum,o)=>sum+num(o.amount),0))} <span class="muted">(${a.customerCashPayments.length} registro(s), sin sumar a ganancias)</span></div>`:''}
   <div style="display:grid;gap:0">${rows.map(([label,value])=>`<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #e4eae6"><span>${label}</span><strong style="text-align:right;white-space:nowrap">${value}</strong></div>`).join('')}
@@ -1997,7 +2025,7 @@ function renderApps(){
 }
 
 let view='orders',detailId=null,previousView='suvazu',routeBrowseId=null,slideIndex=0,deliveryId=null;function openView(v,id){if(v==='midelivery'){v='asociados'}if(v==='caramelo'&&view!==v)svCarameloOpenSections={completed:false,clients:false};if(v==='nutribionicos'&&view!==v)svNutribionicosOpenSections={completed:false,clients:false};if(v==='tacosdavid'&&view!==v)svTacosDavidOpenSections={completed:false,clients:false};if(v==='luccaprice'&&view!==v)svLuccaPriceOpenSections={completed:false,clients:false};if(v==='mundoverde'&&view!==v)svMundoVerdeOpenSections={completed:false,clients:false};if(v==='midelivery'&&view!==v)svMideliveryOpenSections={completed:false,clients:false};if(view!==v)previousView=view;view=v;detailId=id??null;$('overlay').classList.add('show');document.body.style.overflow='hidden';renderView();$('overlay').scrollTop=0;svArmAndroidBack()}function closeView(){svRestore();$('overlay').classList.remove('show');document.body.style.overflow=''}
-function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){if(appFind(appId)?.end&&!appFind(appId)?.closeComplete&&appCloseDraftId===appId){appCloseRemember();appCloseDraftSave()}appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='quick'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery','tacosdavid','luccaprice','mundoverde'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
+function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){if(appResultsEditing){appResultsCancel();return;}if(appFind(appId)?.end&&!appFind(appId)?.closeComplete&&appCloseDraftId===appId){appCloseRemember();appCloseDraftSave()}appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='quick'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery','tacosdavid','luccaprice','mundoverde'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
 
 function browseRoute(id){routeBrowseId=id;slideIndex=0;openView('orders')}
 function renameRoute(id){let r=data.routes.find(x=>String(x.id)===String(id));if(!r)return;let n=prompt('Nombre de la ruta',r.name);if(n===null||!n.trim())return;r.name=n.trim();save()}
