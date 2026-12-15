@@ -1534,7 +1534,7 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv186-expense-row b{white-space:nowrap}
 .sv186-expense-row button{font-size:13px;min-height:36px}
 
-/* Prueba 1.87: Balance independiente y apertura de jornada con activos/deudas */
+/* Prueba 1.88: Balance independiente y apertura de jornada con activos/deudas */
 .sv185-tabs button{font-size:clamp(12px,3.4vw,16px);padding:12px 3px}
 .sv187-start-backdrop{position:fixed;inset:0;background:#0e271cbd;z-index:200;display:flex;justify-content:center;align-items:center;padding:12px}
 .sv187-start-backdrop[hidden]{display:none!important}
@@ -1548,6 +1548,13 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv187-main-result{background:#edf6ec;border-radius:15px;padding:15px;margin-top:12px}.sv187-main-result strong{display:block;font-size:30px;color:#176342}
 .sv187-main-result strong.negative{color:#b14b36}
 .sv187-balanced-note{font-size:12px;color:#687c70;line-height:1.45}
+
+/* Prueba 1.88: captura financiera solo en Balance */
+.sv188-editor{margin:12px 0;border:1px solid #d9e6df;border-radius:13px;padding:12px;background:#fff}
+.sv188-editor>summary{cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:1.04rem;min-height:34px}
+.sv188-action{font-size:.82rem;color:#28784d;font-weight:700}
+.sv188-editor .sv187-start-line{margin:8px 0}.sv188-editor .sv187-start-line input{max-width:125px}
+.sv188-editor .full{margin-top:10px}
 </style></head><body class="sv-booting">
 <nav class="sv185-tabs" id="sv185Tabs" aria-label="Secciones SuVaZu"><button id="sv185TabRep" class="active" onclick="sv185Tab('repartidor')">🛵 Repartidor</button><button id="sv187TabBal" onclick="sv185Tab('balance')">📊 Balance</button><button id="sv185TabFin" onclick="sv185Tab('finanzas')">💰 Finanzas</button></nav>
 <section id="svGate" aria-label="Puerta principal Repartidor SuVaZu" hidden>
@@ -1616,7 +1623,7 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 <div id="svJsonCapture"><p class="muted">Carga uno o varios pedidos en JSON y revisa los datos antes de importarlos.</p><label>Archivo JSON<input type="file" id="svOrdersFile" accept=".json,application/json" onchange="svPreviewOrders()"></label><div id="svOrdersPreview" class="muted">Selecciona un archivo de pedidos.</div><button class="full" type="button" id="svImportConfirm" onclick="svConfirmOrders()" hidden>Confirmar importación</button><p class="hint">No utilices aquí respaldos completos de la aplicación.</p></div>
 <div id="svManualCapture" hidden><label>Cliente<input id="client" placeholder="Nombre o referencia (opcional)"></label><label>Tipo de servicio<select id="serviceType"><option value="">Selecciona el tipo</option><option value="Compra">Compra</option><option value="Recolecta/Entrega">Recolecta/Entrega</option></select></label><label>Recolección<input id="service" placeholder="Local o particular"></label><label>Dirección de Recolección<input id="pickupAddress" placeholder="Dirección escrita"></label><label>Detalles<textarea id="details" rows="3" placeholder="Productos, indicaciones..."></textarea></label><label>Entrega<input id="deliveryName" placeholder="Local o particular"></label><label>Dirección de Entrega<input id="delivery" placeholder="Dirección escrita de entrega"></label><label>Cobrar ($) <input id="charge" inputmode="decimal" placeholder="$ Importe o Pagado (opcional)"></label><label>Costo de Servicio ($)<input id="amount" type="number" min="0" step="0.01" placeholder="$ Pendiente (opcional)"></label><button class="full" onclick="addOrder()">Capturar pedido</button><p class="muted">El tiempo de servicio se contabiliza desde que creas la ruta. «Cobrar» no se suma a tus ganancias.</p></div></section>
 </div>
-</main><section id="sv187Balance" aria-label="Balance del Día"></section><section id="sv185Finanzas" aria-label="SuVaZu Finanzas"></section><div id="sv187StartSheet" class="sv187-start-backdrop" hidden><div class="sv187-start-card" role="dialog" aria-modal="true" aria-label="Iniciar jornada"><div class="sv187-start-head"><h2>☀️ Iniciar jornada</h2><button type="button" class="secondary" onclick="sv187CloseStart()" aria-label="Cerrar">✕</button></div><div id="sv187StartBody"></div></div></div><div id="overlay"><div class="overlay-head"><strong id="overlayTitle">Pedidos activos</strong><span id="svPullHint" class="sv-pull-hint" hidden>Desliza hacia abajo</span></div><div class="overlay-body" id="overlayBody"></div></div>
+</main><section id="sv187Balance" aria-label="Balance del Día"></section><section id="sv185Finanzas" aria-label="SuVaZu Finanzas"></section><div id="overlay"><div class="overlay-head"><strong id="overlayTitle">Pedidos activos</strong><span id="svPullHint" class="sv-pull-hint" hidden>Desliza hacia abajo</span></div><div class="overlay-body" id="overlayBody"></div></div>
 <script>
 'use strict';
 const KEY='suvazu-v01';const $=id=>document.getElementById(id);const now=()=>new Date().toISOString();const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dt=s=>s?new Date(s).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}):'—';const tm=s=>s?new Date(s).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'—';const dayKey=s=>{let d=new Date(s);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const duration=ms=>{ms=Math.max(0,ms);let min=Math.floor(ms/60000);return Math.floor(min/60)+' h '+(min%60)+' min'};const uid=()=>Date.now()*1000+Math.floor(Math.random()*999);const showCharge=v=>{let t=String(v??'').trim();if(!t)return 'Pendiente';let n=t.replace(/[$,\s]/g,'');return /^\d+(?:\.\d+)?$/.test(n)?money(Number(n)):t};
@@ -1696,7 +1703,7 @@ function autoAdvanceRoutes(r){
  return true;
 }
 function finishRoute(){alert('La ruta se finalizará automáticamente al completar o cancelar el último pedido.')}
-function startJourney(){if(running())return;let d=dayKey(now());if(data.journeys.some(j=>j.date===d))return alert('Ya existe una jornada de esta fecha. Las jornadas finalizadas no se pueden reabrir.');sv187OpenStart()}
+function startJourney(){if(running())return;const d=dayKey(now());if(data.journeys.some(j=>j.date===d))return alert('Ya existe una jornada de esta fecha. Las jornadas finalizadas no se pueden reabrir.');const saved=sv188Snapshot(d);data.journeys.push({id:uid(),date:d,start:now(),end:null,pauses:[],openingAssets:{...saved}});save();svAssociateDirectRead();render();toast('Jornada iniciada')}
 function pauseJourney(){let j=running();if(!j)return;let p=j.pauses.at(-1);if(p&&!p.end)return;j.pauses.push({start:now(),end:null});save()}
 function resumeJourney(){let j=running(),p=j?.pauses.at(-1);if(!p||p.end)return;p.end=now();save()}
 function finishJourney(){let j=running();if(!j)return;let remaining=activeRoutes().flatMap(r=>r.orders.filter(activeOrder));let msg='ADVERTENCIA: esta acción es DEFINITIVA. No podrás reabrir la jornada ni agregar nuevos repartos a ella.\n\n';if(remaining.length||activeRoutes().some(r=>r.status==='activa')||data.partnerRoutes.some(r=>!r.end))msg+='Tienes '+remaining.length+' pedidos pendientes y/o rutas sin finalizar. Debes cerrarlos primero.\n\n';msg+='Revisa pedidos, propinas, Mini Recolectas y comisiones. ¿Deseas finalizar definitivamente?';if(!confirm(msg))return;if(remaining.length||activeRoutes().some(r=>r.status==='activa')||data.partnerRoutes.some(r=>!r.end))return alert('No se puede cerrar mientras haya pedidos pendientes o rutas activas.');if(!confirm('Última confirmación: ¿cerrar para siempre la jornada del '+j.date+'?'))return;j.pauses.forEach(p=>{if(!p.end)p.end=now()});j.end=now();save();toast('Jornada finalizada')}
@@ -5583,7 +5590,7 @@ function sv185RenderFinance(){
  <details class="sv185-fin-panel"><summary><b>🧾 Cuentas por cobrar</b></summary><label>Cliente<input id="sv185ReceivableName" placeholder="Quién debe"></label><label>Monto ($)<input type="number" min="0" step="0.01" id="sv185ReceivableAmount"></label><button class="full" onclick="sv185ReceivableAdd()">Registrar pendiente</button>${f.receivables.filter(x=>!x.paid).map(x=>`<div class="sv185-fin-row"><span>${esc(x.name)}</span><b>${money(x.amount)}</b><button class="secondary" onclick="sv185ReceivablePaid(${x.id})">Cobrado</button></div>`).join('')}</details>
  <details class="sv185-fin-panel"><summary><b>💵 Cierre y dinero real</b></summary><p class="muted">El cuadre se captura al finalizar la jornada. Anotar un gasto no descuenta automáticamente tus billetes ni cuentas.</p><label>Fecha<input type="date" id="sv185FinanceDate" value="${date}"></label>${[['coins','Monedas'],['bills','Billetes'],['debit','Débito'],['didi','Saldo DiDi'],['uber','Saldo Uber'],['rappi','Saldo Rappi'],['indrive','Saldo inDrive']].map(([k,label])=>`<label>${label} ($)<input type="number" id="sv185Fund_${k}" value="${esc(String(last?.values?.[k]??0))}" min="0" step="0.01"></label>`).join('')}<button class="full" onclick="sv185CloseSave()">Guardar cuadre</button>${last?`<p class="muted">Último cuadre guardado: ${esc(dt(last.created))}</p>`:''}</details>`;
 }
-// Prueba 1.87: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
+// Prueba 1.88: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
 function sv187Month(date){return String(date||dayKey(now())).slice(0,7)}
 function sv187Obligations(){const f=sv185Fin();if(!Array.isArray(f.monthlyObligations))f.monthlyObligations=[];return f.monthlyObligations}
 function sv187DebtRemaining(d){return Math.max(0,Number(d.amount||0)-(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0))}
@@ -5597,46 +5604,84 @@ function sv187ObligationRows(month){
  return rows.concat(existing.filter(o=>!o.debtId).map(o=>({key:'custom:'+o.id,id:o.id,name:o.name,monthly:Number(o.amount||0),paid:Number(o.paid||0)})));
 }
 function sv187Assets(j){return j?.openingAssets||{}}
-function sv187OpenStart(){
- const date=dayKey(now()),month=sv187Month(date),rows=sv187ObligationRows(month);
- const names=[['debit','Débito'],['didi','DiDi'],['uber','Uber'],['rappi','Rappi'],['cash','Efectivo']];
- $('sv187StartBody').innerHTML=`<p>Registra tus saldos reales de inicio y los compromisos que necesitas cubrir este mes.</p><h3>💵 Mis Activos</h3>${names.map(([key,name])=>`<div class="sv187-start-line"><label for="sv187Asset_${key}">${name}</label><input type="number" min="0" step="0.01" inputmode="decimal" id="sv187Asset_${key}" value="0"></div>`).join('')}<h3>📋 Deudas Activas · ${esc(month)}</h3><p>Escribe el importe que corresponde cubrir este mes, no el saldo total de cada préstamo.</p>${rows.map((r,i)=>`<div class="sv187-start-line sv187-start-debt"><label for="sv187Debt_${i}">${esc(r.name)}<small>${r.debtId?'Saldo total pendiente: '+money(r.remainingDebt):'Concepto mensual'}</small></label><input type="number" min="0" step="0.01" inputmode="decimal" id="sv187Debt_${i}" data-key="${esc(r.key)}" value="${r.monthly}" aria-label="Compromiso mensual ${esc(r.name)}"></div>`).join('')}<div id="sv187CustomDebts"></div><button type="button" class="secondary full" onclick="sv187AddStartDebt()">＋ Agregar concepto</button><p class="sv187-balanced-note">Estos conceptos se conservan para las siguientes jornadas del mes. No se modifica el saldo de los préstamos.</p><button type="button" class="full" onclick="sv187ConfirmStart()">Iniciar jornada</button>`;
- $('sv187StartSheet').hidden=false;
+// Prueba 1.88: la apertura de jornada es directa; activos y compromisos se editan en Balance.
+const sv188AssetNames=[['debit','Débito'],['didi','DiDi'],['uber','Uber'],['rappi','Rappi'],['cash','Efectivo']];
+function sv188Snapshot(date){
+ const f=sv185Fin();if(!f.assetSnapshots||typeof f.assetSnapshots!=='object')f.assetSnapshots={};
+ return f.assetSnapshots[date]||{};
 }
-function sv187AddStartDebt(){
- const box=$('sv187CustomDebts'),i=box.children.length;
- const row=document.createElement('div');row.className='sv187-start-line sv187-start-debt sv187-new-debt';
- row.innerHTML=`<label>Concepto<input class="sv187-new-name" maxlength="100" placeholder="Ej. Pago semanal" aria-label="Concepto de deuda" style="width:100%;box-sizing:border-box;padding:9px"></label><input type="number" min="0.01" step="0.01" inputmode="decimal" class="sv187-new-amount" placeholder="$" aria-label="Monto mensual">`;
+function sv188Journey(date){return data.journeys.find(j=>j.date===date)||null}
+function sv188Assets(date){const j=sv188Journey(date);return j?.openingAssets||sv188Snapshot(date)}
+function sv188SaveAssets(){
+ const date=dayKey(now()),assets={};
+ for(const [key,name] of sv188AssetNames){
+  const n=sv185MoneyInput($('sv188Asset_'+key)?.value??'');
+  if(n===null)return alert('Revisa el importe de '+name+'.');
+  assets[key]=n;
+ }
+ const j=sv188Journey(date);if(j)j.openingAssets={...assets};
+ sv185Fin().assetSnapshots[date]={...assets};
+ save();sv187RenderBalance();toast('Activos actualizados');
+}
+function sv188AddDebt(){
+ const box=$('sv188CustomDebts');if(!box)return;
+ const row=document.createElement('div');row.className='sv187-start-line sv187-start-debt sv188-new-debt';
+ row.innerHTML='<label>Concepto<input class="sv188-new-name" maxlength="100" placeholder="Ej. Abono semanal" autocomplete="off"></label><input type="number" min="0.01" step="0.01" inputmode="decimal" class="sv188-new-amount" placeholder="$" aria-label="Importe mensual">';
  box.appendChild(row);
 }
-function sv187CloseStart(){$('sv187StartSheet').hidden=true}
-function sv187ConfirmStart(){
- if(running())return sv187CloseStart();
- const date=dayKey(now()),month=sv187Month(date);
- if(data.journeys.some(j=>j.date===date))return alert('Ya existe una jornada de esta fecha.');
- const assets={};for(const key of ['debit','didi','uber','rappi','cash']){const n=sv185MoneyInput($('sv187Asset_'+key)?.value||'');if(n===null)return alert('Revisa los importes de tus activos.');assets[key]=n}
- const rows=sv187ObligationRows(month),updated=[];
- for(let i=0;i<rows.length;i++){const el=$('sv187Debt_'+i),v=sv185MoneyInput(el?.value||'');if(v===null)return alert('Revisa el importe de '+rows[i].name);updated.push({...rows[i],monthly:v})}
- const added=[];for(const line of document.querySelectorAll('.sv187-new-debt')){
-  const name=line.querySelector('.sv187-new-name').value.trim(),amount=sv185MoneyInput(line.querySelector('.sv187-new-amount').value);
-  if(!name&&!line.querySelector('.sv187-new-amount').value.trim())continue;
-  if(!name||amount===null||amount===0)return alert('Completa el concepto y monto de la nueva deuda.');
+function sv188SaveDebts(){
+ const month=sv187Month(dayKey(now())),rows=sv187ObligationRows(month),values=[];
+ for(let i=0;i<rows.length;i++){
+  const n=sv185MoneyInput($('sv188Debt_'+i)?.value??'');
+  if(n===null)return alert('Revisa el importe mensual de '+rows[i].name);
+  values.push(n);
+ }
+ const added=[];
+ for(const line of document.querySelectorAll('.sv188-new-debt')){
+  const name=line.querySelector('.sv188-new-name').value.trim(),value=line.querySelector('.sv188-new-amount').value;
+  if(!name&&!value.trim())continue;
+  const amount=sv185MoneyInput(value);
+  if(!name||amount===null||amount===0)return alert('Completa concepto e importe de la deuda.');
   added.push({id:uid(),name,amount,month,paid:0});
  }
- const f=sv185Fin();f.monthlyObligations=f.monthlyObligations||[];
- for(const r of updated){const found=f.monthlyObligations.find(x=>x.month===month&&(r.debtId?String(x.debtId)===String(r.debtId):String(x.id)===String(r.id)));if(found)found.amount=r.monthly;else if(r.debtId)f.monthlyObligations.push({id:uid(),month,debtId:r.debtId,name:r.name,amount:r.monthly});}
- f.monthlyObligations.push(...added);
- data.journeys.push({id:uid(),date,start:now(),end:null,pauses:[],openingAssets:assets});
- save();sv187CloseStart();svAssociateDirectRead();sv185Tab('balance');toast('Jornada iniciada');
+ const obligations=sv187Obligations();
+ rows.forEach((r,i)=>{
+  const previous=obligations.find(x=>x.month===month&&(r.debtId?String(x.debtId)===String(r.debtId):String(x.id)===String(r.id)));
+  if(previous)previous.amount=values[i];
+  else if(values[i]>0)obligations.push({id:uid(),month,debtId:r.debtId||undefined,name:r.name,amount:values[i],paid:r.paid||0});
+ });
+ obligations.push(...added);
+ save();sv187RenderBalance();toast('Deudas Activas actualizadas');
 }
 function sv187RenderBalance(){
  const box=$('sv187Balance');if(!box)return;
- const f=sv185Fin(),j=running(),date=j?.date||dayKey(now()),month=sv187Month(date),assets=sv187Assets(j),assetList=[['debit','Débito'],['didi','DiDi'],['uber','Uber'],['rappi','Rappi'],['cash','Efectivo']];
- const totalAssets=assetList.reduce((a,[key])=>a+Number(assets[key]||0),0),earn=sv185Earnings(date).total;
+ const f=sv185Fin(),date=dayKey(now()),month=sv187Month(date),assets=sv188Assets(date);
+ const totalAssets=sv188AssetNames.reduce((a,[key])=>a+Number(assets[key]||0),0),earn=sv185Earnings(date).total;
  const expenses=f.expenses.filter(x=>x.date===date),spent=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
  const rows=sv187ObligationRows(month),debts=rows.reduce((a,r)=>a+Math.max(0,r.monthly-r.paid),0);
  const current=totalAssets+earn-spent,free=current-debts;
- box.innerHTML=`<section class="sv185-fin-panel sv186-balance"><div class="sv186-balance-heading"><h2>📊 Balance del Día</h2><span class="sv185-day-pill">${esc(date)}</span></div>${j?`<details><summary><b>Mis Activos al iniciar · ${money(totalAssets)}</b></summary>${assetList.map(([key,name])=>`<div class="sv187-section-value"><span>${name}</span><b>${money(assets[key]||0)}</b></div>`).join('')}</details>`:'<p class="muted">Inicia jornada para capturar tus activos y deudas activas.</p>'}<div class="sv187-section-value"><span>Ganancias del reparto</span><b>${money(earn)}</b></div><div class="sv187-section-value"><span>Gastos del día</span><b>−${money(spent)}</b></div><div class="sv187-section-value"><b>Dinero estimado</b><b>${money(current)}</b></div><details style="margin-top:14px" open><summary><b>📋 Deudas Activas · ${esc(month)}</b></summary>${rows.filter(r=>r.monthly>0).map(r=>`<div class="sv187-section-value"><span>${esc(r.name)}</span><b>${money(Math.max(0,r.monthly-r.paid))}</b></div>`).join('')||'<p class="muted">Aún no registras compromisos para este mes.</p>'}<div class="sv187-section-value"><b>Pendientes del mes</b><b>${money(debts)}</b></div></details><div class="sv187-main-result"><span>${free<0?'Te falta por cubrir':'Después de cubrir las deudas'}</span><strong class="${free<0?'negative':''}">${money(Math.abs(free))}</strong></div><p class="sv187-balanced-note">Estimación: activos al inicio + ganancias registradas − gastos − compromisos pendientes del mes. No representa el efectivo contado ni descuenta automáticamente saldos de las Apps. Los abonos registrados en Finanzas se consideran para el compromiso correspondiente.</p></section>
+ box.innerHTML=`<section class="sv185-fin-panel sv186-balance">
+  <div class="sv186-balance-heading"><h2>📊 Balance del Día</h2><span class="sv185-day-pill">${esc(date)}</span></div>
+  <details class="sv188-editor"><summary><b>💵 Mis Activos · ${money(totalAssets)}</b><span class="sv188-action">Modificar</span></summary>
+    <p class="muted">Anota tus saldos de hoy. Puedes hacerlo antes o después de iniciar la jornada.</p>
+    ${sv188AssetNames.map(([key,name])=>`<div class="sv187-start-line"><label for="sv188Asset_${key}">${name}</label><input id="sv188Asset_${key}" type="number" min="0" step="0.01" inputmode="decimal" value="${Number(assets[key]||0)}"></div>`).join('')}
+    <button type="button" class="full" onclick="sv188SaveAssets()">Guardar activos</button>
+  </details>
+  <div class="sv187-section-value"><span>Ganancias del reparto</span><b>${money(earn)}</b></div>
+  <div class="sv187-section-value"><span>Gastos del día</span><b>−${money(spent)}</b></div>
+  <div class="sv187-section-value"><b>Dinero estimado</b><b>${money(current)}</b></div>
+  <details class="sv188-editor"><summary><b>📋 Deudas Activas · ${esc(month)}</b><span class="sv188-action">Modificar</span></summary>
+    <p class="muted">Anota lo que debes cubrir este mes, no el total de cada préstamo.</p>
+    ${rows.map((r,i)=>`<div class="sv187-start-line sv187-start-debt"><label for="sv188Debt_${i}">${esc(r.name)}${r.debtId?`<small>Saldo del préstamo: ${money(r.remainingDebt)}</small>`:''}</label><input id="sv188Debt_${i}" type="number" min="0" step="0.01" inputmode="decimal" value="${r.monthly}"></div>`).join('')}
+    <div id="sv188CustomDebts"></div>
+    <button type="button" class="secondary full" onclick="sv188AddDebt()">＋ Agregar concepto</button>
+    <button type="button" class="full" onclick="sv188SaveDebts()">Guardar deudas activas</button>
+    <p class="sv187-balanced-note">Puedes administrar los préstamos y abonos en Finanzas.</p>
+  </details>
+  <div class="sv187-section-value"><span>Compromisos pendientes del mes</span><b>${money(debts)}</b></div>
+  <div class="sv187-main-result"><span>${free<0?'Te falta por cubrir':'Después de cubrir las deudas'}</span><strong class="${free<0?'negative':''}">${money(Math.abs(free))}</strong></div>
+  <p class="sv187-balanced-note">Estimación: activos registrados + ganancias − gastos − compromisos del mes. No representa efectivo contado ni disponibilidad inmediata en las Apps.</p>
+ </section>
  <section class="sv185-fin-panel"><h2>＋ Registrar gasto</h2><label>Descripción<input id="sv185ExpenseDetail" maxlength="120" placeholder="Ej. Gasolina, comida, refacción" autocomplete="off"></label><label>Importe ($)<input type="number" min="0.01" step="0.01" inputmode="decimal" id="sv185ExpenseAmount" placeholder="0.00"></label><button class="full" onclick="sv185ExpenseAdd()">＋ Agregar gasto</button><details class="sv186-expenses" style="margin-top:12px"><summary><b>Gastos registrados hoy (${expenses.length})</b></summary>${expenses.slice().reverse().map(x=>`<div class="sv185-fin-row sv186-expense-row"><span>${esc(x.detail||x.category||'Gasto')}</span><b>${money(Number(x.amount||0))}</b><button class="secondary" onclick="sv185ExpenseEdit(${JSON.stringify(x.id)})">Editar</button><button class="secondary" onclick="sv185ExpenseDelete(${JSON.stringify(x.id)})" aria-label="Eliminar gasto">✕</button></div>`).join('')||'<p class="muted">Sin gastos hoy.</p>'}</details></section>`;
 }
 // Registrar cada pedido de SuVaZu en un contenedor individual compatible con los históricos.
