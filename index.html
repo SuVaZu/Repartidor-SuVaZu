@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.89</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.90</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png"><style>
@@ -1534,7 +1534,7 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv186-expense-row b{white-space:nowrap}
 .sv186-expense-row button{font-size:13px;min-height:36px}
 
-/* Prueba 1.89: Balance independiente y apertura de jornada con activos/deudas */
+/* Prueba 1.90: Balance independiente y apertura de jornada con activos/deudas */
 .sv185-tabs button{font-size:clamp(12px,3.4vw,16px);padding:12px 3px}
 .sv187-start-backdrop{position:fixed;inset:0;background:#0e271cbd;z-index:200;display:flex;justify-content:center;align-items:center;padding:12px}
 .sv187-start-backdrop[hidden]{display:none!important}
@@ -1549,14 +1549,14 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv187-main-result strong.negative{color:#b14b36}
 .sv187-balanced-note{font-size:12px;color:#687c70;line-height:1.45}
 
-/* Prueba 1.89: captura financiera solo en Balance */
+/* Prueba 1.90: captura financiera solo en Balance */
 .sv188-editor{margin:12px 0;border:1px solid #d9e6df;border-radius:13px;padding:12px;background:#fff}
 .sv188-editor>summary{cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:1.04rem;min-height:34px}
 .sv188-action{font-size:.82rem;color:#28784d;font-weight:700}
 .sv188-editor .sv187-start-line{margin:8px 0}.sv188-editor .sv187-start-line input{max-width:125px}
 .sv188-editor .full{margin-top:10px}
 
-/* Prueba 1.89 · Apps individuales con presentación original */
+/* Prueba 1.90 · Apps individuales con presentación original */
 .sv189-app-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sv189-app-heading img{width:80px;height:60px;object-fit:contain;background:#17382e;border-radius:12px;padding:6px;box-sizing:border-box}
 .sv189-app-heading h2{margin:0;font-size:1.22rem}
@@ -1574,6 +1574,20 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv188-editor input[type=number]:invalid{border-color:#c35b5b}
 .sv188-editor input.sv189-negative{color:#b44339;font-weight:700;background:#fff6f4}
 @media(max-width:390px){.sv189-grid{grid-template-columns:1fr}.sv189-app-item .secondary{padding:6px}}
+
+/* Prueba 1.90: movimientos durante el pedido y conciliación diferida */
+.sv190-step{margin:14px 0;padding:13px;background:#f5f8f6;border-radius:13px}
+.sv190-step h3{font-size:1.12rem;margin:0 0 8px;color:#173f31}
+.sv190-step p{margin:0 0 12px}
+.sv190-result{padding:12px;border:1px solid #cbded1;border-radius:13px;margin:12px 0;background:#f2f8f4}
+.sv190-result-title,.sv190-diff-line,.sv190-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sv190-chip{background:#d9e8de;border-radius:30px;padding:5px 8px;font-size:.79rem;font-weight:700;white-space:nowrap}
+.sv190-alert{background:#fff0cc;color:#8a4c00}
+.sv190-positive{color:#147444}.sv190-negative{color:#bb3f42}
+.sv190-total{border-top:1px solid #cfddd3;padding-top:10px;font-size:1.07rem}
+.sv190-result small{display:block;color:#5e746a}
+.sv190-check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.92rem}
+.sv190-check input{width:19px;height:19px;flex-shrink:0}
 </style></head><body class="sv-booting">
 <nav class="sv185-tabs" id="sv185Tabs" aria-label="Secciones SuVaZu"><button id="sv185TabRep" class="active" onclick="sv185Tab('repartidor')">🛵 Repartidor</button><button id="sv187TabBal" onclick="sv185Tab('balance')">📊 Balance</button><button id="sv185TabFin" onclick="sv185Tab('finanzas')">💰 Finanzas</button></nav>
 <section id="svGate" aria-label="Puerta principal Repartidor SuVaZu" hidden>
@@ -5609,7 +5623,7 @@ function sv185RenderFinance(){
  <details class="sv185-fin-panel"><summary><b>🧾 Cuentas por cobrar</b></summary><label>Cliente<input id="sv185ReceivableName" placeholder="Quién debe"></label><label>Monto ($)<input type="number" min="0" step="0.01" id="sv185ReceivableAmount"></label><button class="full" onclick="sv185ReceivableAdd()">Registrar pendiente</button>${f.receivables.filter(x=>!x.paid).map(x=>`<div class="sv185-fin-row"><span>${esc(x.name)}</span><b>${money(x.amount)}</b><button class="secondary" onclick="sv185ReceivablePaid(${x.id})">Cobrado</button></div>`).join('')}</details>
  <details class="sv185-fin-panel"><summary><b>💵 Cierre y dinero real</b></summary><p class="muted">El cuadre se captura al finalizar la jornada. Anotar un gasto no descuenta automáticamente tus billetes ni cuentas.</p><label>Fecha<input type="date" id="sv185FinanceDate" value="${date}"></label>${[['coins','Monedas'],['bills','Billetes'],['debit','Débito'],['didi','Saldo DiDi'],['uber','Saldo Uber'],['rappi','Saldo Rappi'],['indrive','Saldo inDrive']].map(([k,label])=>`<label>${label} ($)<input type="number" id="sv185Fund_${k}" value="${esc(String(last?.values?.[k]??0))}" min="0" step="0.01"></label>`).join('')}<button class="full" onclick="sv185CloseSave()">Guardar cuadre</button>${last?`<p class="muted">Último cuadre guardado: ${esc(dt(last.created))}</p>`:''}</details>`;
 }
-// Prueba 1.89: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
+// Prueba 1.90: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
 function sv187Month(date){return String(date||dayKey(now())).slice(0,7)}
 function sv187Obligations(){const f=sv185Fin();if(!Array.isArray(f.monthlyObligations))f.monthlyObligations=[];return f.monthlyObligations}
 function sv187DebtRemaining(d){return Math.max(0,Number(d.amount||0)-(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0))}
@@ -5623,7 +5637,7 @@ function sv187ObligationRows(month){
  return rows.concat(existing.filter(o=>!o.debtId).map(o=>({key:'custom:'+o.id,id:o.id,name:o.name,monthly:Number(o.amount||0),paid:Number(o.paid||0)})));
 }
 function sv187Assets(j){return j?.openingAssets||{}}
-// Prueba 1.89: la apertura de jornada es directa; activos y compromisos se editan en Balance.
+// Prueba 1.90: la apertura de jornada es directa; activos y compromisos se editan en Balance.
 const sv188AssetNames=[['debit','Débito'],['didi','DiDi'],['uber','Uber'],['rappi','Rappi'],['cash','Efectivo']];
 function sv188Snapshot(date){
  const f=sv185Fin();if(!f.assetSnapshots||typeof f.assetSnapshots!=='object')f.assetSnapshots={};
@@ -5775,53 +5789,105 @@ function svNutribionicosRender(){return sv185PartnerModule('Nutribiónicos',svNu
 function svTacosDavidRender(){return sv185PartnerModule('Tacos David',svTacosDavidEntry)}
 function svLuccaPriceRender(){return sv185PartnerModule('Lucca Price',svLuccaPriceEntry)}
 function svMundoVerdeRender(){return sv185PartnerModule('Mundo Verde',svMundoVerdeEntry)}
-// Apps 1.89: restauración del carrusel y del detalle financiero por pedido, sin crear rutas.
+// Apps 1.90: registrar movimientos reales durante el pedido, conciliar después.
 let sv189SelectedApp='DiDi',sv189EditId=null;
 const sv189AppIcon=name=>'./app_'+String(name).toLowerCase()+'.webp';
 const sv189AppGain=x=>(Number(x.gain)||0)+(Number(x.tip)||0)+(Number(x.appTip)||0)+(Number(x.extras)||0);
+function sv189AppRecord(id){return sv185AppRecords().find(x=>String(x.id)===String(id))}
 function sv189AppOpen(name,id=null){
  if(!appNames.includes(name))return;
  sv189SelectedApp=name;sv189EditId=id;appScreen='individual';renderView();
  const overlay=$('overlay');if(overlay)overlay.scrollTop=0;
 }
 function sv189AppHome(){appScreen='home';sv189EditId=null;renderView()}
-function sv189AppRecord(id){return sv185AppRecords().find(x=>String(x.id)===String(id))}
+function sv190Amount(v){if(v===null||v===undefined||v==='')return null;let n=Number(v);return Number.isFinite(n)&&n>=0?n:null}
+function sv190Has(v){return v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))}
+function sv190Diff(x){
+ const paid=sv190Has(x.paidReal??x.paid)&&sv190Has(x.paidApp)?Number(x.paidApp)-Number(x.paidReal??x.paid):null;
+ const received=sv190Has(x.collectedReal??x.received)&&sv190Has(x.collectedApp)?Number(x.collectedReal??x.received)-Number(x.collectedApp):null;
+ return {paid,received,total:(paid||0)+(received||0)};
+}
+function sv190CashStatus(x){
+ if(!x.delivered)return 'En curso';
+ const pa=sv190Has(x.paidReal??x.paid),co=sv190Has(x.collectedReal??x.received);
+ if(!pa&&!co)return x.noCash?'Conciliado':'Sin conciliar';
+ if((pa&&!sv190Has(x.paidApp))||(co&&!sv190Has(x.collectedApp)))return 'Sin conciliar';
+ const d=sv190Diff(x);
+ return (d.paid!==null&&Math.abs(d.paid)>0.005)||(d.received!==null&&Math.abs(d.received)>0.005)?'Con diferencia':'Conciliado';
+}
+function sv190DiffView(x){
+ const d=sv190Diff(x),status=sv190CashStatus(x);
+ const row=(label,val)=>`<div class="sv190-diff-line"><span>${label}</span><b class="${val<0?'sv190-negative':val>0?'sv190-positive':''}">${money(val)}</b></div>`;
+ return `<div class="sv190-result"><div class="sv190-result-title"><strong>Conciliación de efectivo</strong><span class="sv190-chip ${status==='Con diferencia'?'sv190-alert':''}">${status}</span></div>
+ ${d.paid!==null?row('Diferencia en tienda',d.paid):''}${d.received!==null?row('Diferencia en cobro',d.received):''}
+ ${status==='Sin conciliar'?'<p class="muted">Faltan importes que marca la plataforma; podrás añadirlos después.</p>':status==='En curso'?'<p class="muted">Registra tus pagos y cobros reales mientras trabajas.</p>':status==='Conciliado'&&x.noCash?'<p class="muted">Pedido sin movimientos de efectivo.</p>':''}
+ ${d.paid!==null||d.received!==null?`<div class="sv190-total"><span>Diferencia total por revisar</span><strong class="${d.total<0?'sv190-negative':d.total>0?'sv190-positive':''}">${money(d.total)}</strong></div>`:''}
+ <small>Las diferencias no se suman automáticamente a ganancias ni propinas.</small></div>`;
+}
+function sv190InputNumber(id,label,value,placeholder='0.00'){
+ const val=sv190Has(value)?String(value):'';
+ return `<label>${label}<input id="${id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${placeholder}" value="${esc(val)}" oninput="sv190Preview()"></label>`;
+}
+function sv190ReadField(id){
+ const v=String($(id)?.value??'').trim();
+ if(v==='')return null;
+ return sv185MoneyInput(v);
+}
+function sv190Preview(){
+ const el=$('sv190Preview');if(!el)return;
+ const x={paidReal:sv190ReadField('sv185AppPaid'),collectedReal:sv190ReadField('sv185AppReceived'),paidApp:sv190ReadField('sv189PaidApp'),collectedApp:sv190ReadField('sv189CollectedApp'),noCash:!!$('sv190NoCash')?.checked,delivered:sv189EditId!==null?sv189AppRecord(sv189EditId)?.delivered:null};
+ el.innerHTML=sv190DiffView(x);
+}
 function renderApps(){
  if(appScreen==='service')return svLegacyRenderApps();
  if(appScreen==='individual'){
-   const a=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
-   const val=(key,fallback='')=>esc(a?.[key]??fallback);
-   const totals=sv185AppRecords().filter(x=>x.date===svModuleDay()&&x.app===sv189SelectedApp&&x.delivered);
-   return `<div class="panel sv189-app-capture"><div class="sv189-app-heading"><img src="${sv189AppIcon(sv189SelectedApp)}" alt="${esc(sv189SelectedApp)}"><div><h2>${esc(sv189SelectedApp)} · Pedido individual</h2><p class="muted">${a?'Modificar servicio registrado':'Captura un servicio terminado, sin rutas'}</p></div></div>
-   <div class="sv185-app-form"><label>Referencia del pedido (opcional)<input id="sv185AppMemo" maxlength="120" placeholder="Tienda o referencia" value="${val('memo')}"></label>
-   <div class="sv189-grid"><label>Ganancia del pedido ($)<input id="sv185AppGain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${val('gain')}"></label><label>Propina en efectivo ($)<input id="sv185AppTip" type="number" min="0" step="0.01" inputmode="decimal" value="${val('tip','0')}"></label></div>
-   <details ${a&&(Number(a.appTip)||Number(a.extras))?'open':''}><summary>＋ Propina en App y extras</summary><div class="sv189-grid"><label>Propina en App ($)<input id="sv189AppTip" type="number" min="0" step="0.01" inputmode="decimal" value="${val('appTip','0')}"></label><label>Extra / comisión ($)<input id="sv189AppExtras" type="number" min="0" step="0.01" inputmode="decimal" value="${val('extras','0')}"></label></div></details>
-   <details ${a&&[a.paidApp,a.paidReal,a.collectedApp,a.collectedReal,a.received,a.paid].some(v=>v!==null&&v!==undefined&&v!=='')?'open':''}><summary>💵 Pago a tienda y cobros del cliente</summary><p class="muted">Solo se usan para controlar diferencias de efectivo; no son ganancias del reparto.</p>
-   <div class="sv189-grid"><label>Pago indicado en App ($)<input id="sv189PaidApp" type="number" min="0" step="0.01" inputmode="decimal" value="${val('paidApp')}"></label><label>Pagado realmente a tienda ($)<input id="sv185AppPaid" type="number" min="0" step="0.01" inputmode="decimal" value="${val('paidReal',a?.paid??'')}"></label>
-   <label>Cobro indicado en App ($)<input id="sv189CollectedApp" type="number" min="0" step="0.01" inputmode="decimal" value="${val('collectedApp')}"></label><label>Recibido realmente de cliente ($)<input id="sv185AppReceived" type="number" min="0" step="0.01" inputmode="decimal" value="${val('collectedReal',a?.received??'')}"></label></div></details>
-   <button type="button" class="full" onclick="sv189AppSave()">✓ ${a?'Guardar cambios':'Registrar pedido terminado'}</button></div>
-   <button type="button" class="secondary full" onclick="sv189AppHome()">Ver mis Apps</button>
-   <p class="muted">${totals.length} pedidos finalizados hoy con ${esc(sv189SelectedApp)} · Ganancias: <b>${money(totals.reduce((sum,x)=>sum+sv189AppGain(x),0))}</b></p></div>`;
+  const x=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
+  const done=!!x?.delivered;
+  const val=(key,fallback='')=>esc(x?.[key]??fallback);
+  return `<section class="panel sv189-app-capture"><div class="sv189-app-heading"><img src="${sv189AppIcon(sv189SelectedApp)}" alt="${esc(sv189SelectedApp)}"><div><h2>${esc(sv189SelectedApp)} · Pedido individual</h2><p class="muted">${done?'Entregado · Conciliación posterior':x?'Pedido en curso':'Registra lo que pagas y cobras mientras trabajas'}</p></div></div>
+   <label>Referencia del pedido (opcional)<input id="sv185AppMemo" maxlength="120" placeholder="Tienda o referencia" value="${val('memo')}"></label>
+   <div class="sv190-step"><h3>1 · Movimientos reales</h3><p class="muted">Anota lo que efectivamente entregaste o recibiste. Puedes registrar uno, ambos o ninguno.</p>
+   <div class="sv189-grid">${sv190InputNumber('sv185AppPaid','Pagaste en tienda ($)',x?.paidReal??x?.paid)}${sv190InputNumber('sv185AppReceived','Cobraste al cliente ($)',x?.collectedReal??x?.received)}</div></div>
+   ${done?`<div class="sv190-step"><h3>2 · Lo que marcó la App</h3><p class="muted">Rellena estos importes cuando la plataforma los muestre. No hace falta saberlos durante el reparto.</p>
+   <div class="sv189-grid">${sv190InputNumber('sv189PaidApp','Pago a tienda según App ($)',x?.paidApp)}${sv190InputNumber('sv189CollectedApp','Cobro al cliente según App ($)',x?.collectedApp)}</div>
+   <label class="sv190-check"><input type="checkbox" id="sv190NoCash" ${x?.noCash?'checked':''} onchange="sv190Preview()"> No hubo movimientos de efectivo en este pedido</label></div>
+   <div class="sv190-step"><h3>3 · Ganancia y propinas</h3><p class="muted">Registra las cifras cuando las conozcas. Se reflejan en Balance una sola vez.</p>
+   <div class="sv189-grid">${sv190InputNumber('sv185AppGain','Ganancia ($)',x?.gain)}${sv190InputNumber('sv185AppTip','Propina en efectivo ($)',x?.tip)}${sv190InputNumber('sv189AppTip','Propina en App ($)',x?.appTip)}${sv190InputNumber('sv189AppExtras','Extra / comisión ($)',x?.extras)}</div></div>`:''}
+   <div id="sv190Preview">${sv190DiffView(x||{})}</div>
+   ${done?'<button type="button" class="full" onclick="sv190Save(\'reconcile\')">✓ Guardar conciliación</button>':`<button type="button" class="secondary full" onclick="sv190Save('progress')">💾 Guardar movimientos</button><button type="button" class="full" onclick="sv190Save('finish')">✓ Marcar entregado</button>`}
+   <button type="button" class="secondary full" onclick="sv189AppHome()">Volver a Mis Apps</button></section>`;
  }
- const day=svModuleDay(),today=sv185AppRecords().filter(x=>x.date===day&&x.delivered),grand=today.reduce((sum,x)=>sum+sv189AppGain(x),0);
+ const day=svModuleDay(),all=sv185AppRecords().filter(x=>x.date===day),pending=all.filter(x=>!x.delivered),done=all.filter(x=>x.delivered),grand=done.reduce((n,x)=>n+sv189AppGain(x),0);
+ const card=x=>`<div class="sv185-fin-row sv189-app-item"><img src="${sv189AppIcon(x.app)}" class="sv189-app-logo" alt=""><div class="sv189-app-item-info"><b>${esc(x.app)}</b><small>${esc(x.memo||'Pedido')} · ${sv190CashStatus(x)}</small></div>${x.delivered?`<b>${money(sv189AppGain(x))}</b>`:''}<button type="button" class="secondary" onclick='sv189AppOpen(${JSON.stringify(x.app)},${JSON.stringify(x.id)})'>${x.delivered?'Conciliar / editar':'Abrir'}</button><button class="secondary" type="button" aria-label="Eliminar pedido" onclick='sv185AppRemove(${JSON.stringify(x.id)})'>✕</button></div>`;
  return `<section class="panel sv-app-section">${appSectionButton('summary','Resumen de Apps')}<div id="svAppSection_summary" ${appSectionOpen('summary')?'':'hidden'}>${svModuleSummaryHtml('app')}</div></section>
- <section class="panel"><h2>📱 Mis Apps</h2><p class="muted">Selecciona la aplicación. Cada pedido se registra de manera independiente.</p><div class="sv-app-carousel" aria-label="Desliza para elegir una aplicación">${appNames.map(n=>{const done=today.filter(x=>x.app===n);return `<button class="sv-app-tile" type="button" onclick='sv189AppOpen(${JSON.stringify(n)})' aria-label="Capturar pedido de ${esc(n)}"><img src="${sv189AppIcon(n)}" alt="${esc(n)}"><span class="sv-app-start">＋ Registrar pedido${done.length?' · '+done.length+' hoy':''}</span></button>`}).join('')}</div></section>
- <section class="panel"><h2>Pedidos de Apps · Hoy</h2><div class="sv189-today-totals"><span>${today.length} pedidos terminados</span><strong>${money(grand)}</strong></div>${today.slice().reverse().map(x=>`<div class="sv185-fin-row sv189-app-item"><img src="${sv189AppIcon(x.app)}" alt="" class="sv189-app-logo"><div class="sv189-app-item-info"><b>${esc(x.app)}</b><small>${esc(x.memo||'Pedido terminado')}</small></div><b>${money(sv189AppGain(x))}</b><button class="secondary" type="button" onclick='sv189AppOpen(${JSON.stringify(x.app)},${JSON.stringify(x.id)})'>Editar</button><button class="secondary" type="button" aria-label="Eliminar pedido" onclick='sv185AppRemove(${JSON.stringify(x.id)})'>✕</button></div>`).join('')||'<p class="muted">Aún no has registrado pedidos.</p>'}</section>
- <details class="panel"><summary><b>Historial anterior de Apps (${data.appServices.length})</b></summary><p class="muted">Datos de versiones anteriores, conservados sin convertirlos ni duplicar sus ganancias.</p>${data.appServices.slice().reverse().map(a=>`<div class="sv185-fin-row"><div><b>${esc(a.app)}</b><br><small>${esc(appDate(a))} · ${a.closeComplete?'Completo':'Sin completar'}</small></div><b>${money(a.end&&a.closeComplete?appGrand(a):0)}</b><button class="secondary" onclick="appEditClosed(${a.id})">Ver</button></div>`).join('')||'<p class="muted">Sin historial anterior.</p>'}</details>`;
+ <section class="panel"><h2>📱 Mis Apps</h2><p class="muted">Elige la App para registrar pagos y cobros mientras trabajas.</p><div class="sv-app-carousel">${appNames.map(n=>`<button class="sv-app-tile" type="button" onclick='sv189AppOpen(${JSON.stringify(n)})'><img src="${sv189AppIcon(n)}" alt="${esc(n)}"><span class="sv-app-start">＋ Nuevo pedido</span></button>`).join('')}</div></section>
+ <section class="panel"><h2>Pedidos en curso · ${pending.length}</h2>${pending.slice().reverse().map(card).join('')||'<p class="muted">Sin pedidos pendientes.</p>'}</section>
+ <section class="panel"><h2>Pedidos terminados · Hoy</h2><div class="sv189-today-totals"><span>${done.length} entregados · ${done.filter(x=>sv190CashStatus(x)==='Sin conciliar').length} sin conciliar</span><strong>${money(grand)}</strong></div>${done.slice().reverse().map(card).join('')||'<p class="muted">Todavía no hay entregas.</p>'}</section>
+ <details class="panel"><summary><b>Historial anterior de Apps (${data.appServices.length})</b></summary><p class="muted">Registros históricos conservados, sin duplicar sus ganancias.</p>${data.appServices.slice().reverse().map(a=>`<div class="sv185-fin-row"><b>${esc(a.app)}</b><small>${esc(appDate(a))}</small><b>${money(a.end&&a.closeComplete?appGrand(a):0)}</b><button class="secondary" onclick="appEditClosed(${a.id})">Ver</button></div>`).join('')||'<p class="muted">Sin historial anterior.</p>'}</details>`;
 }
-function sv189AppSave(){
+function sv190Save(stage){
  if(!running())return alert('Primero inicia tu jornada.');
- const field=(id,optional=false)=>{const raw=String($(id)?.value??'').trim();if(optional&&raw==='')return null;return sv185MoneyInput(raw)};
- const gain=field('sv185AppGain'),tip=field('sv185AppTip'),appTip=field('sv189AppTip',true),extras=field('sv189AppExtras',true);
- if(gain===null||tip===null||appTip===null&&$('sv189AppTip')?.value.trim()!==''||extras===null&&$('sv189AppExtras')?.value.trim()!=='')return alert('Revisa ganancia, propinas y extras.');
- const paidApp=field('sv189PaidApp',true),paidReal=field('sv185AppPaid',true),collectedApp=field('sv189CollectedApp',true),collectedReal=field('sv185AppReceived',true);
- const paymentFields=['sv189PaidApp','sv185AppPaid','sv189CollectedApp','sv185AppReceived'];
- if(paymentFields.some(id=>String($(id)?.value??'').trim()!==''&&field(id,true)===null))return alert('Revisa los importes de cobros y pagos.');
- const original=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
- const entry={app:sv189SelectedApp,memo:$('sv185AppMemo')?.value.trim()||'',gain,tip,appTip:appTip||0,extras:extras||0,paidApp,paidReal,collectedApp,collectedReal,received:collectedReal,paid:paidReal};
- if(original)Object.assign(original,entry);
- else sv185AppRecords().push({id:uid(),...entry,date:running().date,created:now(),delivered:now()});
- sv189EditId=null;appScreen='individual';save();toast(original?'Pedido actualizado':'Pedido registrado');
+ const realIds=['sv185AppPaid','sv185AppReceived'];
+ const extraIds=stage==='reconcile'?['sv189PaidApp','sv189CollectedApp','sv185AppGain','sv185AppTip','sv189AppTip','sv189AppExtras']:[];
+ for(const id of [...realIds,...extraIds]){
+  const v=String($(id)?.value??'').trim();
+  if(v!==''&&sv185MoneyInput(v)===null)return alert('Revisa el importe ingresado.');
+ }
+ const old=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
+ if(sv189EditId!==null&&!old)return alert('No se encontró el pedido.');
+ const x=old||{id:uid(),app:sv189SelectedApp,date:running().date,created:now(),delivered:null,gain:0,tip:0,appTip:0,extras:0};
+ x.memo=String($('sv185AppMemo')?.value||'').trim();
+ x.paidReal=sv190ReadField('sv185AppPaid');x.collectedReal=sv190ReadField('sv185AppReceived');x.paid=x.paidReal;x.received=x.collectedReal;
+ if(stage==='finish')x.delivered=now();
+ if(stage==='reconcile'){
+  x.paidApp=sv190ReadField('sv189PaidApp');x.collectedApp=sv190ReadField('sv189CollectedApp');
+  x.noCash=!!$('sv190NoCash')?.checked;
+  if(x.noCash&&(sv190Has(x.paidReal)||sv190Has(x.collectedReal)))return alert('Hay pagos o cobros registrados: no marques que no hubo movimientos.');
+  for(const [key,id] of [['gain','sv185AppGain'],['tip','sv185AppTip'],['appTip','sv189AppTip'],['extras','sv189AppExtras']])x[key]=sv190ReadField(id)??0;
+ }
+ if(!old)sv185AppRecords().push(x);
+ sv189EditId=x.id;
+ save();toast(stage==='finish'?'Pedido entregado · Puedes conciliar después':stage==='reconcile'?'Conciliación guardada':'Movimientos guardados');
 }
 function sv185AppRemove(id){
  if(!confirm('¿Eliminar este pedido de Apps?'))return;
