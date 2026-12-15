@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.86</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.89</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png"><style>
@@ -1534,7 +1534,7 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv186-expense-row b{white-space:nowrap}
 .sv186-expense-row button{font-size:13px;min-height:36px}
 
-/* Prueba 1.88: Balance independiente y apertura de jornada con activos/deudas */
+/* Prueba 1.89: Balance independiente y apertura de jornada con activos/deudas */
 .sv185-tabs button{font-size:clamp(12px,3.4vw,16px);padding:12px 3px}
 .sv187-start-backdrop{position:fixed;inset:0;background:#0e271cbd;z-index:200;display:flex;justify-content:center;align-items:center;padding:12px}
 .sv187-start-backdrop[hidden]{display:none!important}
@@ -1549,12 +1549,31 @@ body.sv-gate-mode.sv185-fin-mode{background:#f3f7f2!important}
 .sv187-main-result strong.negative{color:#b14b36}
 .sv187-balanced-note{font-size:12px;color:#687c70;line-height:1.45}
 
-/* Prueba 1.88: captura financiera solo en Balance */
+/* Prueba 1.89: captura financiera solo en Balance */
 .sv188-editor{margin:12px 0;border:1px solid #d9e6df;border-radius:13px;padding:12px;background:#fff}
 .sv188-editor>summary{cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:1.04rem;min-height:34px}
 .sv188-action{font-size:.82rem;color:#28784d;font-weight:700}
 .sv188-editor .sv187-start-line{margin:8px 0}.sv188-editor .sv187-start-line input{max-width:125px}
 .sv188-editor .full{margin-top:10px}
+
+/* Prueba 1.89 · Apps individuales con presentación original */
+.sv189-app-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sv189-app-heading img{width:80px;height:60px;object-fit:contain;background:#17382e;border-radius:12px;padding:6px;box-sizing:border-box}
+.sv189-app-heading h2{margin:0;font-size:1.22rem}
+.sv189-app-heading p{margin:4px 0}
+.sv189-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv189-grid label{min-width:0}
+.sv189-app-capture details{margin:12px 0;padding:12px;background:#f5f7f5;border-radius:12px}
+.sv189-app-capture details summary{font-weight:700;cursor:pointer}
+.sv189-app-capture details .sv189-grid{margin-top:10px}
+.sv189-app-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sv189-app-item .sv189-app-logo{height:38px;width:50px;object-fit:contain;background:#17382e;border-radius:8px;padding:4px;box-sizing:border-box}
+.sv189-app-item-info{flex:1 1 90px;min-width:70px;display:flex;flex-direction:column}
+.sv189-app-item-info small{font-size:.77rem;color:#60706a}
+.sv189-today-totals{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#edf5ee;border-radius:12px;margin-bottom:8px}
+.sv188-editor input[type=number]:invalid{border-color:#c35b5b}
+.sv188-editor input.sv189-negative{color:#b44339;font-weight:700;background:#fff6f4}
+@media(max-width:390px){.sv189-grid{grid-template-columns:1fr}.sv189-app-item .secondary{padding:6px}}
 </style></head><body class="sv-booting">
 <nav class="sv185-tabs" id="sv185Tabs" aria-label="Secciones SuVaZu"><button id="sv185TabRep" class="active" onclick="sv185Tab('repartidor')">🛵 Repartidor</button><button id="sv187TabBal" onclick="sv185Tab('balance')">📊 Balance</button><button id="sv185TabFin" onclick="sv185Tab('finanzas')">💰 Finanzas</button></nav>
 <section id="svGate" aria-label="Puerta principal Repartidor SuVaZu" hidden>
@@ -2070,7 +2089,7 @@ function svLegacyRenderApps(){
 }
 
 let view='orders',detailId=null,previousView='suvazu',routeBrowseId=null,slideIndex=0,deliveryId=null;function openView(v,id){if(v==='midelivery'){v='asociados'}if(v==='caramelo'&&view!==v)svCarameloOpenSections={completed:false,clients:false};if(v==='nutribionicos'&&view!==v)svNutribionicosOpenSections={completed:false,clients:false};if(v==='tacosdavid'&&view!==v)svTacosDavidOpenSections={completed:false,clients:false};if(v==='luccaprice'&&view!==v)svLuccaPriceOpenSections={completed:false,clients:false};if(v==='mundoverde'&&view!==v)svMundoVerdeOpenSections={completed:false,clients:false};if(v==='midelivery'&&view!==v)svMideliveryOpenSections={completed:false,clients:false};if(view!==v)previousView=view;view=v;detailId=id??null;$('overlay').classList.add('show');document.body.style.overflow='hidden';renderView();$('overlay').scrollTop=0;svArmAndroidBack()}function closeView(){svRestore();$('overlay').classList.remove('show');document.body.style.overflow=''}
-function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){if(appFind(appId)?.end&&!appFind(appId)?.closeComplete&&appCloseDraftId===appId){appCloseRemember();appCloseDraftSave()}appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='quick'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery','tacosdavid','luccaprice','mundoverde'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
+function goBack(){if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='individual'){sv189AppHome();return}if(view==='apps'&&$('overlay').classList.contains('show')&&appScreen==='service'){if(appFind(appId)?.end&&!appFind(appId)?.closeComplete&&appCloseDraftId===appId){appCloseRemember();appCloseDraftSave()}appScreen='home';renderView();return}if(deliveryId!==null){deliveryId=null;view='orders';renderView();return}if(view==='apps'){closeView();return}if(view==='clients'){closeView();return}if(view==='quick'){closeView();return}if(view==='clientOrder'){openView('clients');return}if(view==='captureRoute'){openView(current()?.origin==='asociados'?'asociados':'suvazu');return}if(view==='importQuick'){closeView();return}if(view==='suvazu'){closeView();return}if(view==='detail'){openView('orders');return}if(view==='orders'){let route=data.routes.find(x=>String(x.id)===String(routeBrowseId));openView(route?.origin==='asociados'?'asociados':'suvazu');return}if(view==='routes'){closeView();return}if(view==='parrillon'){openView('asociados');return}if(['caramelo','cositas','champlitte','nutribionicos','midelivery','tacosdavid','luccaprice','mundoverde'].includes(view)){openView('asociados');return}if(view==='asociados'){closeView();return}closeView()}
 
 function browseRoute(id){routeBrowseId=id;slideIndex=0;openView('orders')}
 function renameRoute(id){let r=data.routes.find(x=>String(x.id)===String(id));if(!r)return;let n=prompt('Nombre de la ruta',r.name);if(n===null||!n.trim())return;r.name=n.trim();save()}
@@ -5533,7 +5552,7 @@ function sv185Fin(){
  return f;
 }
 function sv185AppRecords(){if(!Array.isArray(data.appIndividualServices))data.appIndividualServices=[];return data.appIndividualServices}
-function sv185AppTotal(date){return sv185AppRecords().filter(x=>x.date===date&&x.delivered).reduce((s,x)=>s+(Number(x.gain)||0)+(Number(x.tip)||0),0)}
+function sv185AppTotal(date){return sv185AppRecords().filter(x=>x.date===date&&x.delivered).reduce((s,x)=>s+(Number(x.gain)||0)+(Number(x.tip)||0)+(Number(x.appTip)||0)+(Number(x.extras)||0),0)}
 function sv185Earnings(date){
  // Los mismos totales de los módulos existentes; los registros nuevos de Apps se suman una sola vez.
  const direct=svModuleStats('direct').d===date?svModuleStats('direct').total:0;
@@ -5590,7 +5609,7 @@ function sv185RenderFinance(){
  <details class="sv185-fin-panel"><summary><b>🧾 Cuentas por cobrar</b></summary><label>Cliente<input id="sv185ReceivableName" placeholder="Quién debe"></label><label>Monto ($)<input type="number" min="0" step="0.01" id="sv185ReceivableAmount"></label><button class="full" onclick="sv185ReceivableAdd()">Registrar pendiente</button>${f.receivables.filter(x=>!x.paid).map(x=>`<div class="sv185-fin-row"><span>${esc(x.name)}</span><b>${money(x.amount)}</b><button class="secondary" onclick="sv185ReceivablePaid(${x.id})">Cobrado</button></div>`).join('')}</details>
  <details class="sv185-fin-panel"><summary><b>💵 Cierre y dinero real</b></summary><p class="muted">El cuadre se captura al finalizar la jornada. Anotar un gasto no descuenta automáticamente tus billetes ni cuentas.</p><label>Fecha<input type="date" id="sv185FinanceDate" value="${date}"></label>${[['coins','Monedas'],['bills','Billetes'],['debit','Débito'],['didi','Saldo DiDi'],['uber','Saldo Uber'],['rappi','Saldo Rappi'],['indrive','Saldo inDrive']].map(([k,label])=>`<label>${label} ($)<input type="number" id="sv185Fund_${k}" value="${esc(String(last?.values?.[k]??0))}" min="0" step="0.01"></label>`).join('')}<button class="full" onclick="sv185CloseSave()">Guardar cuadre</button>${last?`<p class="muted">Último cuadre guardado: ${esc(dt(last.created))}</p>`:''}</details>`;
 }
-// Prueba 1.88: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
+// Prueba 1.89: los importes de apertura se guardan en la jornada, no reemplazan cuadros históricos.
 function sv187Month(date){return String(date||dayKey(now())).slice(0,7)}
 function sv187Obligations(){const f=sv185Fin();if(!Array.isArray(f.monthlyObligations))f.monthlyObligations=[];return f.monthlyObligations}
 function sv187DebtRemaining(d){return Math.max(0,Number(d.amount||0)-(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0))}
@@ -5604,7 +5623,7 @@ function sv187ObligationRows(month){
  return rows.concat(existing.filter(o=>!o.debtId).map(o=>({key:'custom:'+o.id,id:o.id,name:o.name,monthly:Number(o.amount||0),paid:Number(o.paid||0)})));
 }
 function sv187Assets(j){return j?.openingAssets||{}}
-// Prueba 1.88: la apertura de jornada es directa; activos y compromisos se editan en Balance.
+// Prueba 1.89: la apertura de jornada es directa; activos y compromisos se editan en Balance.
 const sv188AssetNames=[['debit','Débito'],['didi','DiDi'],['uber','Uber'],['rappi','Rappi'],['cash','Efectivo']];
 function sv188Snapshot(date){
  const f=sv185Fin();if(!f.assetSnapshots||typeof f.assetSnapshots!=='object')f.assetSnapshots={};
@@ -5615,12 +5634,14 @@ function sv188Assets(date){const j=sv188Journey(date);return j?.openingAssets||s
 function sv188SaveAssets(){
  const date=dayKey(now()),assets={};
  for(const [key,name] of sv188AssetNames){
-  const n=sv185MoneyInput($('sv188Asset_'+key)?.value??'');
-  if(n===null)return alert('Revisa el importe de '+name+'.');
+  const raw=String($('sv188Asset_'+key)?.value??'').trim().replace('−','-');
+  const n=Number(raw);
+  if(raw===''||!Number.isFinite(n))return alert('Revisa el importe de '+name+'.');
   assets[key]=n;
  }
  const j=sv188Journey(date);if(j)j.openingAssets={...assets};
- sv185Fin().assetSnapshots[date]={...assets};
+ const finances=sv185Fin();if(!finances.assetSnapshots||typeof finances.assetSnapshots!=='object')finances.assetSnapshots={};
+ finances.assetSnapshots[date]={...assets};
  save();sv187RenderBalance();toast('Activos actualizados');
 }
 function sv188AddDebt(){
@@ -5663,8 +5684,8 @@ function sv187RenderBalance(){
  box.innerHTML=`<section class="sv185-fin-panel sv186-balance">
   <div class="sv186-balance-heading"><h2>📊 Balance del Día</h2><span class="sv185-day-pill">${esc(date)}</span></div>
   <details class="sv188-editor"><summary><b>💵 Mis Activos · ${money(totalAssets)}</b><span class="sv188-action">Modificar</span></summary>
-    <p class="muted">Anota tus saldos de hoy. Puedes hacerlo antes o después de iniciar la jornada.</p>
-    ${sv188AssetNames.map(([key,name])=>`<div class="sv187-start-line"><label for="sv188Asset_${key}">${name}</label><input id="sv188Asset_${key}" type="number" min="0" step="0.01" inputmode="decimal" value="${Number(assets[key]||0)}"></div>`).join('')}
+    <p class="muted">Anota tus saldos de hoy. Se permiten valores negativos cuando debas dinero a una App.</p>
+    ${sv188AssetNames.map(([key,name])=>`<div class="sv187-start-line"><label for="sv188Asset_${key}">${name}</label><input id="sv188Asset_${key}" type="number" step="0.01" inputmode="decimal" class="${Number(assets[key]||0)<0?'sv189-negative':''}" oninput="this.classList.toggle('sv189-negative',Number(this.value)<0)" value="${Number(assets[key]||0)}"></div>`).join('')}
     <button type="button" class="full" onclick="sv188SaveAssets()">Guardar activos</button>
   </details>
   <div class="sv187-section-value"><span>Ganancias del reparto</span><b>${money(earn)}</b></div>
@@ -5754,24 +5775,58 @@ function svNutribionicosRender(){return sv185PartnerModule('Nutribiónicos',svNu
 function svTacosDavidRender(){return sv185PartnerModule('Tacos David',svTacosDavidEntry)}
 function svLuccaPriceRender(){return sv185PartnerModule('Lucca Price',svLuccaPriceEntry)}
 function svMundoVerdeRender(){return sv185PartnerModule('Mundo Verde',svMundoVerdeEntry)}
-// Apps: cada nuevo movimiento queda como servicio independiente. Historial agrupado antiguo sólo lectura.
+// Apps 1.89: restauración del carrusel y del detalle financiero por pedido, sin crear rutas.
+let sv189SelectedApp='DiDi',sv189EditId=null;
+const sv189AppIcon=name=>'./app_'+String(name).toLowerCase()+'.webp';
+const sv189AppGain=x=>(Number(x.gain)||0)+(Number(x.tip)||0)+(Number(x.appTip)||0)+(Number(x.extras)||0);
+function sv189AppOpen(name,id=null){
+ if(!appNames.includes(name))return;
+ sv189SelectedApp=name;sv189EditId=id;appScreen='individual';renderView();
+ const overlay=$('overlay');if(overlay)overlay.scrollTop=0;
+}
+function sv189AppHome(){appScreen='home';sv189EditId=null;renderView()}
+function sv189AppRecord(id){return sv185AppRecords().find(x=>String(x.id)===String(id))}
 function renderApps(){
- if(appScreen!=='home')return svLegacyRenderApps();
- const today=svModuleDay(),items=sv185AppRecords().filter(x=>x.date===today),active=items.filter(x=>!x.delivered),done=items.filter(x=>x.delivered);
- const legacy=data.appServices.filter(x=>appDate(x)===today);
- return `<div class="panel"><h2>📱 Apps · Pedidos individuales</h2><p class="muted">Registra el pedido al terminarlo. Sin iniciar ni cerrar rutas.</p><div class="sv185-app-form"><label>Aplicación<select id="sv185AppName"><option>DiDi</option><option>Uber</option><option>Rappi</option><option>inDrive</option></select></label><label>Referencia opcional<input id="sv185AppMemo" maxlength="120" placeholder="Tienda o referencia"></label><label>Ganancia del servicio ($)<input id="sv185AppGain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Propina ($)<input id="sv185AppTip" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label><details><summary>💵 Cobros y pagos (opcional)</summary><p class="muted">Estos movimientos se guardan para el cuadre. No se suman a la ganancia.</p><label>Recibido del cliente ($)<input id="sv185AppReceived" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Pagado a tienda ($)<input id="sv185AppPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label></details><button class="full" onclick="sv185AppSave()">✓ Registrar pedido terminado</button></div></div>
- <section class="panel"><h2>Pedidos de Apps hoy (${done.length})</h2>${done.slice().reverse().map(x=>`<div class="sv185-fin-row"><div><b>${esc(x.app)}</b><br><small>${esc(x.memo||'Servicio terminado')}</small></div><b>${money(Number(x.gain)+Number(x.tip))}</b><button class="secondary" onclick="sv185AppRemove(${x.id})">Eliminar</button></div>`).join('')||'<p class="muted">Sin pedidos nuevos registrados.</p>'}</section>
- <details class="panel"><summary><b>Historial anterior de Apps (${data.appServices.length})</b></summary><p class="muted">Se conserva sin modificaciones para evitar pérdida de pagos y diferencias de efectivo.</p>${data.appServices.slice().reverse().map(a=>`<div class="sv185-fin-row"><div><b>${esc(a.app)}</b><br><small>${esc(appDate(a))} · ${a.closeComplete?'Completo':'Sin completar'}</small></div><b>${money(a.end&&a.closeComplete?appGrand(a):0)}</b><button class="secondary" onclick="appEditClosed(${a.id})">Ver</button></div>`).join('')}</details>`;
+ if(appScreen==='service')return svLegacyRenderApps();
+ if(appScreen==='individual'){
+   const a=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
+   const val=(key,fallback='')=>esc(a?.[key]??fallback);
+   const totals=sv185AppRecords().filter(x=>x.date===svModuleDay()&&x.app===sv189SelectedApp&&x.delivered);
+   return `<div class="panel sv189-app-capture"><div class="sv189-app-heading"><img src="${sv189AppIcon(sv189SelectedApp)}" alt="${esc(sv189SelectedApp)}"><div><h2>${esc(sv189SelectedApp)} · Pedido individual</h2><p class="muted">${a?'Modificar servicio registrado':'Captura un servicio terminado, sin rutas'}</p></div></div>
+   <div class="sv185-app-form"><label>Referencia del pedido (opcional)<input id="sv185AppMemo" maxlength="120" placeholder="Tienda o referencia" value="${val('memo')}"></label>
+   <div class="sv189-grid"><label>Ganancia del pedido ($)<input id="sv185AppGain" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${val('gain')}"></label><label>Propina en efectivo ($)<input id="sv185AppTip" type="number" min="0" step="0.01" inputmode="decimal" value="${val('tip','0')}"></label></div>
+   <details ${a&&(Number(a.appTip)||Number(a.extras))?'open':''}><summary>＋ Propina en App y extras</summary><div class="sv189-grid"><label>Propina en App ($)<input id="sv189AppTip" type="number" min="0" step="0.01" inputmode="decimal" value="${val('appTip','0')}"></label><label>Extra / comisión ($)<input id="sv189AppExtras" type="number" min="0" step="0.01" inputmode="decimal" value="${val('extras','0')}"></label></div></details>
+   <details ${a&&[a.paidApp,a.paidReal,a.collectedApp,a.collectedReal,a.received,a.paid].some(v=>v!==null&&v!==undefined&&v!=='')?'open':''}><summary>💵 Pago a tienda y cobros del cliente</summary><p class="muted">Solo se usan para controlar diferencias de efectivo; no son ganancias del reparto.</p>
+   <div class="sv189-grid"><label>Pago indicado en App ($)<input id="sv189PaidApp" type="number" min="0" step="0.01" inputmode="decimal" value="${val('paidApp')}"></label><label>Pagado realmente a tienda ($)<input id="sv185AppPaid" type="number" min="0" step="0.01" inputmode="decimal" value="${val('paidReal',a?.paid??'')}"></label>
+   <label>Cobro indicado en App ($)<input id="sv189CollectedApp" type="number" min="0" step="0.01" inputmode="decimal" value="${val('collectedApp')}"></label><label>Recibido realmente de cliente ($)<input id="sv185AppReceived" type="number" min="0" step="0.01" inputmode="decimal" value="${val('collectedReal',a?.received??'')}"></label></div></details>
+   <button type="button" class="full" onclick="sv189AppSave()">✓ ${a?'Guardar cambios':'Registrar pedido terminado'}</button></div>
+   <button type="button" class="secondary full" onclick="sv189AppHome()">Ver mis Apps</button>
+   <p class="muted">${totals.length} pedidos finalizados hoy con ${esc(sv189SelectedApp)} · Ganancias: <b>${money(totals.reduce((sum,x)=>sum+sv189AppGain(x),0))}</b></p></div>`;
+ }
+ const day=svModuleDay(),today=sv185AppRecords().filter(x=>x.date===day&&x.delivered),grand=today.reduce((sum,x)=>sum+sv189AppGain(x),0);
+ return `<section class="panel sv-app-section">${appSectionButton('summary','Resumen de Apps')}<div id="svAppSection_summary" ${appSectionOpen('summary')?'':'hidden'}>${svModuleSummaryHtml('app')}</div></section>
+ <section class="panel"><h2>📱 Mis Apps</h2><p class="muted">Selecciona la aplicación. Cada pedido se registra de manera independiente.</p><div class="sv-app-carousel" aria-label="Desliza para elegir una aplicación">${appNames.map(n=>{const done=today.filter(x=>x.app===n);return `<button class="sv-app-tile" type="button" onclick='sv189AppOpen(${JSON.stringify(n)})' aria-label="Capturar pedido de ${esc(n)}"><img src="${sv189AppIcon(n)}" alt="${esc(n)}"><span class="sv-app-start">＋ Registrar pedido${done.length?' · '+done.length+' hoy':''}</span></button>`}).join('')}</div></section>
+ <section class="panel"><h2>Pedidos de Apps · Hoy</h2><div class="sv189-today-totals"><span>${today.length} pedidos terminados</span><strong>${money(grand)}</strong></div>${today.slice().reverse().map(x=>`<div class="sv185-fin-row sv189-app-item"><img src="${sv189AppIcon(x.app)}" alt="" class="sv189-app-logo"><div class="sv189-app-item-info"><b>${esc(x.app)}</b><small>${esc(x.memo||'Pedido terminado')}</small></div><b>${money(sv189AppGain(x))}</b><button class="secondary" type="button" onclick='sv189AppOpen(${JSON.stringify(x.app)},${JSON.stringify(x.id)})'>Editar</button><button class="secondary" type="button" aria-label="Eliminar pedido" onclick='sv185AppRemove(${JSON.stringify(x.id)})'>✕</button></div>`).join('')||'<p class="muted">Aún no has registrado pedidos.</p>'}</section>
+ <details class="panel"><summary><b>Historial anterior de Apps (${data.appServices.length})</b></summary><p class="muted">Datos de versiones anteriores, conservados sin convertirlos ni duplicar sus ganancias.</p>${data.appServices.slice().reverse().map(a=>`<div class="sv185-fin-row"><div><b>${esc(a.app)}</b><br><small>${esc(appDate(a))} · ${a.closeComplete?'Completo':'Sin completar'}</small></div><b>${money(a.end&&a.closeComplete?appGrand(a):0)}</b><button class="secondary" onclick="appEditClosed(${a.id})">Ver</button></div>`).join('')||'<p class="muted">Sin historial anterior.</p>'}</details>`;
 }
-function sv185AppSave(){
+function sv189AppSave(){
  if(!running())return alert('Primero inicia tu jornada.');
- const g=sv185MoneyInput($('sv185AppGain').value),t=sv185MoneyInput($('sv185AppTip').value);if(g===null||t===null)return alert('Introduce ganancia y propina válidas.');
- const receivedRaw=$('sv185AppReceived')?.value??'',paidRaw=$('sv185AppPaid')?.value??'';
- const received=receivedRaw===''?null:sv185MoneyInput(receivedRaw),paid=paidRaw===''?null:sv185MoneyInput(paidRaw);
- if((receivedRaw!==''&&received===null)||(paidRaw!==''&&paid===null))return alert('Revisa los movimientos de efectivo.');
- sv185AppRecords().push({id:uid(),app:$('sv185AppName').value,memo:$('sv185AppMemo').value.trim(),gain:g,tip:t,received,paid,date:running().date,created:now(),delivered:now()});save();toast('Pedido de App registrado');
+ const field=(id,optional=false)=>{const raw=String($(id)?.value??'').trim();if(optional&&raw==='')return null;return sv185MoneyInput(raw)};
+ const gain=field('sv185AppGain'),tip=field('sv185AppTip'),appTip=field('sv189AppTip',true),extras=field('sv189AppExtras',true);
+ if(gain===null||tip===null||appTip===null&&$('sv189AppTip')?.value.trim()!==''||extras===null&&$('sv189AppExtras')?.value.trim()!=='')return alert('Revisa ganancia, propinas y extras.');
+ const paidApp=field('sv189PaidApp',true),paidReal=field('sv185AppPaid',true),collectedApp=field('sv189CollectedApp',true),collectedReal=field('sv185AppReceived',true);
+ const paymentFields=['sv189PaidApp','sv185AppPaid','sv189CollectedApp','sv185AppReceived'];
+ if(paymentFields.some(id=>String($(id)?.value??'').trim()!==''&&field(id,true)===null))return alert('Revisa los importes de cobros y pagos.');
+ const original=sv189EditId!==null?sv189AppRecord(sv189EditId):null;
+ const entry={app:sv189SelectedApp,memo:$('sv185AppMemo')?.value.trim()||'',gain,tip,appTip:appTip||0,extras:extras||0,paidApp,paidReal,collectedApp,collectedReal,received:collectedReal,paid:paidReal};
+ if(original)Object.assign(original,entry);
+ else sv185AppRecords().push({id:uid(),...entry,date:running().date,created:now(),delivered:now()});
+ sv189EditId=null;appScreen='individual';save();toast(original?'Pedido actualizado':'Pedido registrado');
 }
-function sv185AppRemove(id){if(!confirm('¿Eliminar este pedido de Apps?'))return;data.appIndividualServices=sv185AppRecords().filter(x=>String(x.id)!==String(id));save()}
+function sv185AppRemove(id){
+ if(!confirm('¿Eliminar este pedido de Apps?'))return;
+ data.appIndividualServices=sv185AppRecords().filter(x=>String(x.id)!==String(id));save();
+}
 // Inicio: servicios activos individuales, sin etiquetas de rutas.
 function svRenderCurrent(){
  const target=$('currentServiceBody');if(!target)return;
