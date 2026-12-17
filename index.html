@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.84.4</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14382e"><title>Repartidor SuVaZu · Prueba 1.84.5</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png"><style>
@@ -1508,7 +1508,7 @@ body.sv-gate-mode>header,body.sv-gate-mode>main{display:none!important}
     <div class="sv-gate-backup-body"><section class="panel sv-backup-panel"><button type="button" id="svBackupToggle" class="sv-backup-toggle" onclick="svToggleBackup()" aria-controls="svBackupContent" aria-expanded="false"><span>🔒 Respaldo &amp; Restauración</span><span class="sv-backup-state">Mostrar <span class="sv-backup-arrow">⌄</span></span></button><div id="svBackupContent" hidden><p class="muted">Tus datos se guardan en este navegador, no en una cuenta en la nube. Descarga un respaldo después de cada jornada y antes de actualizar el archivo HTML.</p><div id="backupStatus" class="hint">Verificando registros…</div><div class="wrap" style="margin-top:10px"><button onclick="exportData()">⬇ Descargar respaldo JSON</button></div><label style="display:block;margin-top:12px">Recuperar registros desde un archivo JSON<input type="file" id="importFile" accept=".json,application/json" onchange="previewBackup()"></label><div id="backupPreview" class="muted">Selecciona un archivo para revisar su contenido antes de restaurarlo.</div><button class="secondary full" style="margin-top:10px" onclick="importData()">↥ Restaurar respaldo</button><p class="hint">⚠️ Restaurar reemplaza los registros de este navegador. Antes de hacerlo, descarga un respaldo de los datos actuales. Guarda los archivos JSON en una carpeta segura; pueden contener datos de tus clientes.</p></div></section></div>
   </section>
 </div>
-<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.84.4</span></header><div id="toast"></div><main>
+<header><strong>🦁 Repartidor SuVaZu</strong><span style="font-size:12px">Prueba 1.84.5</span></header><div id="toast"></div><main>
 <section class="panel sv-home-routes" id="serviceCurrent"><div class="row sv-home-routes-header"><h2>Rutas Activas</h2><span class="pill" id="serviceStatus"><span class="sv-route-dot" aria-hidden="true"></span><span id="svRouteCount">0 rutas</span></span></div><div id="currentServiceBody"></div></section>
 <section class="module-panel sv-banner-card sv-banner-direct"><button type="button" class="module-link sv-illustrated-link" onclick="openView('suvazu')" aria-label="Abrir SuVaZu Repartidor"><img class="sv-illustrated-banner" src="./home_repartidor.webp" alt="SuVaZu Repartidor"></button><div class="sv-banner-stats" aria-label="Resultados del día de SuVaZu Repartidor"><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-money" aria-hidden="true">$</span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Ganancias del día</span><strong id="svBannerEarn_direct" class="sv-banner-stat-value">$0.00</strong></div></div><span class="sv-banner-divider" aria-hidden="true"></span><div class="sv-banner-stat"><span class="sv-banner-icon sv-banner-icon-orders" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span><div class="sv-banner-stat-copy"><span class="sv-banner-stat-label">Pedidos del día</span><strong id="svBannerOrders_direct" class="sv-banner-stat-value">0</strong></div></div></div></section>
 <details id="svQuickDirectHome" class="sv-home-quick sv-home-quick-direct" ontoggle="if(this.open)svQuickRefreshHome()">
@@ -4947,13 +4947,7 @@ function parRoundsUI(x){
 function parExampleImport(){let obj={format:'suvazu-parrillon-pedidos',version:1,vuelta:1,pedidos:[{numero:'55',hora_captura:'12:35',cliente:'Ejemplo',telefono:'',pedido:'',bebida:'',cobrar:0,metodo:'Efectivo',monto:0,direccion:'',maps:''}]};let u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='ejemplo_parrillon.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function parImport(file){
  if(!file)return;if(file.size>1024*1024)return alert('Máximo 1 MB.');
- file.text().then(raw=>{let obj=JSON.parse(raw);if(obj.format==='suvazu-parrillon-pedido')return parDirectTicket(obj);
- if(obj.format!=='suvazu-parrillon-pedidos'||obj.version!==1||!Array.isArray(obj.pedidos))throw Error('Formato JSON incorrecto.');
- let x=parActive(),r=x&&parPreparing(x);if(!r)throw Error('Prepara una vuelta antes de importar.');
- if(obj.vuelta!==undefined&&Number(obj.vuelta)!==r.number)throw Error('El archivo corresponde a otra vuelta.');
- let count=0;for(let t of obj.pedidos){if(!t||!t.numero)continue;let before=x.tickets.length;parDirectTicket({format:'suvazu-parrillon-pedido',version:1,pedido:t});if(x.tickets.length>before)count++}
- toast(count+' pedidos nuevos agregados');
- }).catch(e=>alert('No se pudo importar: '+e.message));
+ file.text().then(raw=>{const obj=JSON.parse(raw);return parDirectTicket(obj,{requirePrepared:obj?.format==='suvazu-parrillon-pedidos'})}).catch(e=>alert('No se pudo importar: '+e.message));
 }
 
 function parEarnings(x){return (x.tickets||[]).reduce((v,t)=>v+(t.delivered&&Number.isFinite(Number(t.earning))?Number(t.earning):0),0)}
@@ -5089,24 +5083,75 @@ function parSaveEdit(id){
  if(v.maps&&!/^https:\/\//i.test(v.maps))return alert('Enlace Maps inválido.');
  Object.assign(z.t,v);save();parCloseDelivery();openView('parrillon');toast('Pedido actualizado');
 }
-function parDirectTicket(obj){
- if(!obj||obj.format!=='suvazu-parrillon-pedido'||obj.version!==1||!obj.pedido||typeof obj.pedido!=='object')throw Error('Formato de enlace no válido.');
- let x=parActive();if(!x)throw Error('Primero pulsa Iniciar Servicio y vuelve a abrir el enlace.');
- let r=parCurrentRound(x);if(!r){parPrepareRound();r=parCurrentRound(x)}
- if(r.start||r.end)throw Error('La vuelta está en recorrido. Termínala antes de agregar otro pedido.');
- let t=obj.pedido,number=String(t.numero??'').trim(),fingerprint=String(obj.id??'').trim();
+// Prueba 1.84.5: enlaces individuales y lotes de El Parrillón comparten validación y guardado.
+function parLinkItems(obj){
+ if(!obj||typeof obj!=='object'||obj.version!==1)throw Error('Formato de enlace no válido.');
+ if(obj.format==='suvazu-parrillon-pedido'&&obj.pedido&&!Array.isArray(obj.pedido)&&typeof obj.pedido==='object')
+  return [{ticket:obj.pedido,key:obj.id??obj.pedido.id??'',vuelta:obj.pedido.vuelta??obj.vuelta}];
+ if(obj.format==='suvazu-parrillon-pedidos'&&Array.isArray(obj.pedidos)&&obj.pedidos.length){
+  return obj.pedidos.map(t=>({ticket:t,key:t?.id??'',vuelta:t?.vuelta??obj.vuelta}));
+ }
+ throw Error('Formato de enlace no válido o sin pedidos.');
+}
+function parNumberKey(value){const n=String(value??'').trim();return /^\d+$/.test(n)?n.replace(/^0+(?=\d)/,''):n}
+function parLinkTicket(item){
+ const t=item.ticket;
+ if(!t||typeof t!=='object'||Array.isArray(t))throw Error('Ticket inválido.');
+ const number=String(t.numero??'').trim(),fingerprint=String(item.key??'').trim();
  if(!number)throw Error('Falta número de pedido.');
- if(x.tickets.some(q=>(fingerprint&&q.importKey===fingerprint)||String(q.number)===number)){openView('parrillon');toast('Este pedido ya está registrado');return}
- let charge=t.cobrar??'',received=t.monto??'',maps=String(t.maps??'').trim();
- if([charge,received].some(v=>v!==''&&v!==null&&(!Number.isFinite(Number(v))||Number(v)<0)))throw Error('Importe inválido.');
+ const charge=t.cobrar??'',received=t.monto??t.recibe??'',maps=String(t.maps??'').trim();
+ if([charge,received].some(v=>v!==''&&(!['string','number'].includes(typeof v)||String(v).trim()===''||!Number.isFinite(Number(v))||Number(v)<0)))throw Error('Importe inválido.');
  if(maps&&!/^https:\/\//i.test(maps))throw Error('Enlace Maps inválido.');
- let payment=String(t.metodo??'').trim();if(payment&&!['Efectivo','Tarjeta','Transferencia','Pagado'].includes(payment))throw Error('Método de pago inválido.');
- x.tickets.push({id:uid(),importKey:fingerprint,roundId:r.id,number,capturedAt:String(t.hora_captura??t.horaCaptura??t.captura??''),client:String(t.cliente??'').slice(0,150),phone:String(t.telefono??'').slice(0,30),order:String(t.pedido??'').slice(0,600),drink:String(t.bebida??'').slice(0,150),charge:charge===''?'':String(charge),payment,received:received===''?'':String(received),address:String(t.direccion??'').slice(0,400),maps,tip:0,delivered:null,created:now()});
- save();openView('parrillon');toast('Pedido #'+number+' agregado a la vuelta #'+r.number);
+ const payment=String(t.metodo??'').trim();if(payment&&!['Efectivo','Tarjeta','Transferencia','Pagado'].includes(payment))throw Error('Método de pago inválido.');
+ return {importKey:fingerprint,number,capturedAt:String(t.hora_captura??t.horaCaptura??t.captura??''),client:String(t.cliente??''),phone:String(t.telefono??''),order:String(t.pedido??''),drink:String(t.bebida??''),charge:charge===''?'':String(charge),payment,received:received===''?'':String(received),address:String(t.direccion??''),maps,tip:0,delivered:null,sourceTicket:t};
+}
+function parDirectTicket(obj,options={}){
+ const items=parLinkItems(obj);
+ if(!running())throw Error('Primero inicia la jornada y el servicio de El Parrillón.');
+ const x=parActive();if(!x)throw Error('Primero pulsa Iniciar Servicio y vuelve a abrir el enlace.');
+ const rounds=parRounds(x);let r=parCurrentRound(x);
+ if(r&&(r.start||r.end))throw Error('La vuelta está en recorrido. Termínala antes de agregar otro pedido.');
+ if(!r&&options.requirePrepared)throw Error('Prepara una vuelta antes de importar.');
+ const number=r?.number??rounds.length+1;
+ if(obj.vuelta!==undefined&&obj.vuelta!==null&&obj.vuelta!==''&&Number(obj.vuelta)!==number)throw Error('El enlace corresponde a otra vuelta (actual: #'+number+').');
+ // Validar destino y todos los tickets nuevos antes de modificar la vuelta.
+ const numbers=new Set(x.tickets.flatMap(t=>[parNumberKey(t.number),parNumberKey(t.sourceTicket?.numero)].filter(Boolean)));
+ const keys=new Set(x.tickets.map(t=>String(t.importKey??'').trim()).filter(Boolean));
+ const pending=[];let duplicates=0;
+ for(let i=0;i<items.length;i++){
+  const item=items[i];
+  try{
+   if(item.vuelta!==undefined&&item.vuelta!==null&&item.vuelta!==''&&Number(item.vuelta)!==number)throw Error('El enlace corresponde a otra vuelta (actual: #'+number+').');
+   const t=parLinkTicket(item),n=parNumberKey(t.number);
+   if(numbers.has(n)||(t.importKey&&keys.has(t.importKey))){duplicates++;continue}
+   numbers.add(n);if(t.importKey)keys.add(t.importKey);pending.push(t);
+  }catch(e){throw Error('Pedido '+(i+1)+': '+e.message)}
+ }
+ if(!pending.length){openView('parrillon');toast('Los pedidos ya están registrados ('+duplicates+')');return {added:0,duplicates}}
+ const newRound=!r;
+ if(newRound)r={id:uid(),number,start:null,end:null};
+ const start=x.tickets.length;
+ if(newRound)rounds.push(r);
+ x.tickets.push(...pending.map(t=>({...t,id:uid(),roundId:r.id,created:now()})));
+ try{save()}catch(e){x.tickets.splice(start);if(newRound)rounds.pop();throw Error('No se pudieron guardar los pedidos. Intenta de nuevo.')}
+ openView('parrillon');
+ toast(pending.length+' pedido'+(pending.length===1?'':'s')+' agregado'+(pending.length===1?'':'s')+' a la vuelta #'+r.number+(duplicates?' · '+duplicates+' duplicado'+(duplicates===1?' omitido':'s omitidos'):''));
+ return {added:pending.length,duplicates};
 }
 function parReadDirectLink(){
- let h=location.hash;if(!h.startsWith('#parrillon='))return;
- try{let raw=h.slice(11);if(raw.length>16000)throw Error('Enlace demasiado largo');let bytes=Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));let obj=JSON.parse(new TextDecoder().decode(bytes));parDirectTicket(obj);history.replaceState(null,'',location.pathname+location.search)}catch(e){openView('parrillon');alert('Pedido de El Parrillón: '+e.message)}
+ const h=location.hash;if(!h.startsWith('#parrillon='))return;
+ try{
+  const raw=h.slice('#parrillon='.length);
+  if(!raw||raw.length>1400000)throw Error('Enlace vacío o demasiado largo.');
+  // Mantener compatibilidad con Base64 y Base64URL, con o sin relleno.
+  const clean=decodeURIComponent(raw);
+  if(!/^[A-Za-z0-9_+\/-]+={0,2}$/.test(clean))throw Error('Codificación del enlace inválida.');
+  const base=clean.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
+  const bytes=Uint8Array.from(atob(base+'='.repeat((4-base.length%4)%4)),c=>c.charCodeAt(0));
+  const obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  parDirectTicket(obj);
+  history.replaceState(null,'',location.pathname+location.search);
+ }catch(e){openView('parrillon');alert('Pedido de El Parrillón: '+e.message)}
 }
 
 function parRouteCard(t,canDeliver=true){
